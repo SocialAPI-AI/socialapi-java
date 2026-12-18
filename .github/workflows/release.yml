@@ -1,0 +1,85 @@
+name: Release
+
+# The api repo's CI commits openapi.json on every api release tag. This
+# workflow regenerates the SDK from it, runs the tests, and releases when the
+# package changed. Nothing here is edited by hand per release.
+on:
+  push:
+    branches: [main]
+    paths: [openapi.json]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  FIRST_VERSION: 0.1.0
+  OASDIFF_VERSION: 1.38.0
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17 # the JDK of jitpack.yml
+          cache: maven
+
+      - name: Install oasdiff
+        run: |
+          curl -sSfL "https://github.com/oasdiff/oasdiff/releases/download/v${OASDIFF_VERSION}/oasdiff_${OASDIFF_VERSION}_linux_amd64.tar.gz" | tar -xz -C /usr/local/bin oasdiff
+
+      - name: Generate
+        run: bash scripts/generate.sh
+
+      - name: Build and test
+        run: mvn -B -ntp verify
+
+      - name: Next version
+        id: version
+        run: |
+          version=$(bash scripts/next-version.sh "$FIRST_VERSION" src/main pom.xml) # an assignment, so a script error fails the step
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Generates again because Configuration.VERSION carries the pom's version.
+      - name: Build package
+        if: steps.version.outputs.version != '' && vars.PUBLISH == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          sed -i "s:^  <version>.*</version>:  <version>$VERSION</version>:" pom.xml
+          bash scripts/generate.sh
+          mvn -B -ntp clean package -DskipTests
+
+      - name: Commit, tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          PUBLISH: ${{ vars.PUBLISH }}
+        run: bash scripts/commit-release.sh
+
+      # After the commit, because the jars go on the release it creates.
+      # JitPack needs no step: it builds the tag when a user first asks for it.
+      - name: Publish jars to the GitHub Release
+        if: steps.version.outputs.version != '' && vars.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release upload "v$VERSION" "target/socialapi-$VERSION.jar" "target/socialapi-$VERSION-sources.jar" "target/socialapi-$VERSION-javadoc.jar"
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/report-failure.sh
