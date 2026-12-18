@@ -2,6 +2,8 @@ package ai.socialapi;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -50,6 +52,7 @@ class ClientTest {
   private ApiClient client;
   private int status = 200;
   private String response = "{}";
+  private boolean readsBody = true;
 
   @BeforeEach
   void startServer() throws IOException {
@@ -61,7 +64,9 @@ class ClientTest {
           request.line = exchange.getRequestMethod() + " " + exchange.getRequestURI();
           request.authorization = exchange.getRequestHeaders().getFirst("Authorization");
           request.contentType = exchange.getRequestHeaders().getFirst("Content-Type");
-          request.body = new String(exchange.getRequestBody().readAllBytes(), UTF_8);
+          if (readsBody) {
+            request.body = new String(exchange.getRequestBody().readAllBytes(), UTF_8);
+          }
           requests.add(request);
           byte[] bytes = response.getBytes(UTF_8);
           exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -178,6 +183,54 @@ class ClientTest {
     assertTrue(request.body.contains("name=\"file\"; filename=\"photo.png\""), request.body);
     assertTrue(request.body.contains("Content-Type: image/png"), request.body);
     assertTrue(request.body.contains("\r\n\r\nfile content\r\n"), request.body);
+  }
+
+  // Several MB, so that the body fits in no socket or pipe buffer.
+  private static Path largeFile(Path dir) throws IOException {
+    return Files.write(dir.resolve("video.mp4"), new byte[5_000_000]);
+  }
+
+  private static void assertNoThreadIsLeftInTheApiClasses() {
+    Thread.getAllStackTraces()
+        .forEach(
+            (thread, stack) -> {
+              for (StackTraceElement frame : stack) {
+                assertFalse(
+                    frame.getClassName().startsWith("ai.socialapi.api."), thread + " in " + frame);
+              }
+            });
+  }
+
+  @Test
+  void leavesNoThreadBehindWhenAnUploadCannotConnect(@TempDir Path dir) throws IOException {
+    Path file = largeFile(dir);
+    ApiClient refused = SocialApi.client("sapi_key_test", "http://127.0.0.1:1/v1");
+    ApiException e =
+        assertThrows(
+            ApiException.class, () -> new MediaApi(refused).uploadMedia(file.toFile()));
+    assertEquals(0, e.getCode());
+    assertNoThreadIsLeftInTheApiClasses();
+  }
+
+  @Test
+  void leavesNoThreadBehindWhenTheServerRefusesAnUploadUnread(@TempDir Path dir)
+      throws IOException {
+    Path file = largeFile(dir);
+    respond(401, "{}");
+    readsBody = false;
+    // No assertion on the code: the client can see the closed connection before the 401.
+    assertThrows(ApiException.class, () -> new MediaApi(client).uploadMedia(file.toFile()));
+    assertNoThreadIsLeftInTheApiClasses();
+  }
+
+  @Test
+  void reportsAFileItCannotRead(@TempDir Path dir) {
+    ApiException e =
+        assertThrows(
+            ApiException.class,
+            () -> new MediaApi(client).uploadMedia(dir.resolve("missing.png").toFile()));
+    assertInstanceOf(IOException.class, e.getCause());
+    assertEquals(0, requests.size());
   }
 
   @Test

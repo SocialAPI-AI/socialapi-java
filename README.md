@@ -26,7 +26,7 @@ With [JitPack](https://jitpack.io), in `pom.xml`:
 With the jar of a [GitHub Release](https://github.com/SocialAPI-AI/socialapi-java/releases): download it, add it to your local Maven repository, then depend on `ai.social-api:socialapi:0.1.0`.
 
 ```bash
-mvn install:install-file -Dfile=socialapi-0.1.0.jar
+mvn org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file -Dfile=socialapi-0.1.0.jar
 ```
 
 The SDK is not on Maven Central, which requires a paid plan.
@@ -55,7 +55,7 @@ Every group of endpoints is a class of `ai.socialapi.api` that takes the client.
 
 A request fails when no response starts within 60 seconds. Change that with `client.setReadTimeout(Duration.ofMinutes(5))` before you create the API classes. The SDK never repeats a failed write.
 
-In a request body, a field you do not set is not sent. Where the API accepts null, setting a field to null sends null. An enum value that this version does not know reads as `UNKNOWN_DEFAULT_OPEN_API`.
+In a request body, an optional field you do not set is not sent, and a required one is sent as null. Where the API accepts null, setting a field to null sends null. An enum value that this version does not know reads as `UNKNOWN_DEFAULT_OPEN_API`.
 
 ## Errors
 
