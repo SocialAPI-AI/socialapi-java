@@ -1,0 +1,15 @@
+README.md
+pom.xml
+.travis.yml
+.gitignore
+.github/
+build.gradle
+build.sbt
+settings.gradle
+gradle.properties
+gradlew
+gradlew.bat
+gradle/
+git_push.sh
+api/
+src/main/AndroidManifest.xml
