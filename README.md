@@ -53,7 +53,7 @@ public class Example {
 
 Every group of endpoints is a class of `ai.socialapi.api` that takes the client. The API reference is at [docs.social-api.ai](https://docs.social-api.ai).
 
-A request times out after 60 seconds. Change that with `client.setReadTimeout(Duration.ofMinutes(5))` before you create the API classes. The SDK never repeats a failed write.
+A request fails when no response starts within 60 seconds. Change that with `client.setReadTimeout(Duration.ofMinutes(5))` before you create the API classes. The SDK never repeats a failed write.
 
 In a request body, a field you do not set is not sent. Where the API accepts null, setting a field to null sends null. An enum value that this version does not know reads as `UNKNOWN_DEFAULT_OPEN_API`.
 

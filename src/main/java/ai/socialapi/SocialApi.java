@@ -9,7 +9,7 @@ import java.util.Objects;
 public final class SocialApi {
   public static final String DEFAULT_BASE_URL = "https://api.social-api.ai/v1";
 
-  /** How long a request may take. Change it with {@link ApiClient#setReadTimeout}. */
+  /** How long to wait for a response to start. Change it with {@link ApiClient#setReadTimeout}. */
   public static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(60);
 
   private SocialApi() {}
