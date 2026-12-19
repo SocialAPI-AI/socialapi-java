@@ -432,6 +432,7 @@ src/main/java/ai/socialapi/model/UserMeResponse.java
 src/main/java/ai/socialapi/model/ValidatePostRequest.java
 src/main/java/ai/socialapi/model/ValidatePostResponse.java
 src/main/java/ai/socialapi/model/ValidationIssue.java
+src/main/java/ai/socialapi/model/VideoCoverConstraints.java
 src/main/java/ai/socialapi/model/WebhookDetailResponse.java
 src/main/java/ai/socialapi/model/WebhookEndpointItem.java
 src/main/java/ai/socialapi/model/WebhookEventInfo.java

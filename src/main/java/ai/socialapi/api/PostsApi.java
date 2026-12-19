@@ -182,7 +182,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param apiRequest {@link APICreatePostRequest}
    * @return PostResponse
    * @throws ApiException if fails to make API call
@@ -193,7 +193,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param apiRequest {@link APICreatePostRequest}
    * @param headers Optional headers to include in the request
    * @return PostResponse
@@ -207,7 +207,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param apiRequest {@link APICreatePostRequest}
    * @return ApiResponse&lt;PostResponse&gt;
    * @throws ApiException if fails to make API call
@@ -218,7 +218,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param apiRequest {@link APICreatePostRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PostResponse&gt;
@@ -231,7 +231,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param createPostRequest Post content and target accounts (required)
    * @return PostResponse
    * @throws ApiException if fails to make API call
@@ -242,7 +242,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param createPostRequest Post content and target accounts (required)
    * @param headers Optional headers to include in the request
    * @return PostResponse
@@ -255,7 +255,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param createPostRequest Post content and target accounts (required)
    * @return ApiResponse&lt;PostResponse&gt;
    * @throws ApiException if fails to make API call
@@ -266,7 +266,7 @@ public class PostsApi {
 
   /**
    * Create or schedule a post
-   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free.
+   * Creates a post for one or more connected accounts. Set &#x60;publish_now: true&#x60; to publish immediately: the post is accepted with status &#x60;publishing&#x60; and delivery runs in the background (so slow reel/video uploads do not block the request). The terminal status (&#x60;published&#x60;, &#x60;partial&#x60;, or &#x60;failed&#x60;) arrives via the &#x60;post.published&#x60;/&#x60;post.partial&#x60;/ &#x60;post.failed&#x60; webhooks and by polling GET /posts/{post_id}. Set &#x60;scheduled_at&#x60; to queue the post for future publication. With neither flag the post is saved as a draft (this is the default, even when targets are provided); publish it later with POST /posts/{post_id}/publish. Set &#x60;stagger&#x60; to publish the targets one after another, separated by a random delay between &#x60;min_seconds&#x60; and &#x60;max_seconds&#x60;, instead of all at once; the post is then returned with status &#x60;scheduled&#x60;. Set &#x60;queue_id&#x60; instead of &#x60;scheduled_at&#x60; to schedule the post at the earliest free time of a Queue; the time is in &#x60;scheduled_at&#x60; on the response. Consumes 1 post credit when the post is published or scheduled; saving a draft is free. To set a video cover, send &#x60;cover_url&#x60; (an absolute http or https URL of the cover image) or &#x60;video_cover_timestamp_ms&#x60; (a whole number of milliseconds from the start of the video, whose frame becomes the cover). Put the key in a target&#39;s own &#x60;platform_data&#x60;, or under the platform name in the post&#39;s &#x60;platform_data&#x60;: &#x60;platform_data.&lt;platform&gt;.cover_url&#x60;, for example &#x60;{\&quot;youtube\&quot;: {\&quot;cover_url\&quot;: \&quot;https://...\&quot;}}&#x60;. The &#x60;video_cover&#x60; field of GET /posts/validate lists which platforms take each. When a platform takes both and you send both, it gets the image. A key the target does not take returns a warning and is not sent. A malformed value, or a frame at or past the end of the video, is an error.
    * @param createPostRequest Post content and target accounts (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PostResponse&gt;
@@ -789,7 +789,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @return PlatformConstraintsResponse
    * @throws ApiException if fails to make API call
@@ -800,7 +800,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @param headers Optional headers to include in the request
    * @return PlatformConstraintsResponse
@@ -814,7 +814,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -825,7 +825,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
@@ -838,7 +838,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @return PlatformConstraintsResponse
    * @throws ApiException if fails to make API call
@@ -849,7 +849,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @param headers Optional headers to include in the request
    * @return PlatformConstraintsResponse
@@ -862,7 +862,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -873,7 +873,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
@@ -2906,7 +2906,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param apiRequest {@link APIValidatePostRequest}
    * @return ValidatePostResponse
    * @throws ApiException if fails to make API call
@@ -2917,7 +2917,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param apiRequest {@link APIValidatePostRequest}
    * @param headers Optional headers to include in the request
    * @return ValidatePostResponse
@@ -2931,7 +2931,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param apiRequest {@link APIValidatePostRequest}
    * @return ApiResponse&lt;ValidatePostResponse&gt;
    * @throws ApiException if fails to make API call
@@ -2942,7 +2942,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param apiRequest {@link APIValidatePostRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ValidatePostResponse&gt;
@@ -2955,7 +2955,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param validatePostRequest Content to validate (required)
    * @return ValidatePostResponse
    * @throws ApiException if fails to make API call
@@ -2966,7 +2966,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param validatePostRequest Content to validate (required)
    * @param headers Optional headers to include in the request
    * @return ValidatePostResponse
@@ -2979,7 +2979,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param validatePostRequest Content to validate (required)
    * @return ApiResponse&lt;ValidatePostResponse&gt;
    * @throws ApiException if fails to make API call
@@ -2990,7 +2990,7 @@ public class PostsApi {
 
   /**
    * Validate post content
-   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+   * Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues. Video cover keys are checked too: &#x60;cover_url&#x60; or &#x60;video_cover_timestamp_ms&#x60; on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send &#x60;targets&#x60; or &#x60;account_ids&#x60; to run these checks.
    * @param validatePostRequest Content to validate (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ValidatePostResponse&gt;

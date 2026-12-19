@@ -23,6 +23,7 @@ import ai.socialapi.model.CarouselConstraints;
 import ai.socialapi.model.MediaConstraints;
 import ai.socialapi.model.SchedulingConstraints;
 import ai.socialapi.model.TextConstraints;
+import ai.socialapi.model.VideoCoverConstraints;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -42,7 +43,8 @@ import ai.socialapi.ApiClient;
   PlatformConstraints.JSON_PROPERTY_SCHEDULING,
   PlatformConstraints.JSON_PROPERTY_SUPPORTS_MIXED_MEDIA,
   PlatformConstraints.JSON_PROPERTY_SUPPORTS_PLATFORM_ATTACHMENT_ID,
-  PlatformConstraints.JSON_PROPERTY_TEXT
+  PlatformConstraints.JSON_PROPERTY_TEXT,
+  PlatformConstraints.JSON_PROPERTY_VIDEO_COVER
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class PlatformConstraints {
@@ -69,6 +71,10 @@ public class PlatformConstraints {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nonnull
   private TextConstraints text;
+
+  public static final String JSON_PROPERTY_VIDEO_COVER = "video_cover";
+  @javax.annotation.Nonnull
+  private VideoCoverConstraints videoCover;
 
   public PlatformConstraints() { 
   }
@@ -217,6 +223,30 @@ public class PlatformConstraints {
   }
 
 
+  public PlatformConstraints videoCover(@javax.annotation.Nonnull VideoCoverConstraints videoCover) {
+    this.videoCover = videoCover;
+    return this;
+  }
+
+  /**
+   * Which video cover options SocialAPI sends to the platform on a video post.
+   * @return videoCover
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_VIDEO_COVER, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public VideoCoverConstraints getVideoCover() {
+    return videoCover;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_VIDEO_COVER, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setVideoCover(@javax.annotation.Nonnull VideoCoverConstraints videoCover) {
+    this.videoCover = videoCover;
+  }
+
+
   /**
    * Return true if this PlatformConstraints object is equal to o.
    */
@@ -234,12 +264,13 @@ public class PlatformConstraints {
         Objects.equals(this.scheduling, platformConstraints.scheduling) &&
         Objects.equals(this.supportsMixedMedia, platformConstraints.supportsMixedMedia) &&
         Objects.equals(this.supportsPlatformAttachmentId, platformConstraints.supportsPlatformAttachmentId) &&
-        Objects.equals(this.text, platformConstraints.text);
+        Objects.equals(this.text, platformConstraints.text) &&
+        Objects.equals(this.videoCover, platformConstraints.videoCover);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(carousel, media, scheduling, supportsMixedMedia, supportsPlatformAttachmentId, text);
+    return Objects.hash(carousel, media, scheduling, supportsMixedMedia, supportsPlatformAttachmentId, text, videoCover);
   }
 
   @Override
@@ -252,6 +283,7 @@ public class PlatformConstraints {
     sb.append("    supportsMixedMedia: ").append(toIndentedString(supportsMixedMedia)).append("\n");
     sb.append("    supportsPlatformAttachmentId: ").append(toIndentedString(supportsPlatformAttachmentId)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append("    videoCover: ").append(toIndentedString(videoCover)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -324,6 +356,11 @@ public class PlatformConstraints {
     // add `text` to the URL query string
     if (getText() != null) {
       joiner.add(getText().toUrlQueryString(prefix + "text" + suffix));
+    }
+
+    // add `video_cover` to the URL query string
+    if (getVideoCover() != null) {
+      joiner.add(getVideoCover().toUrlQueryString(prefix + "video_cover" + suffix));
     }
 
     return joiner.toString();
