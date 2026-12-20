@@ -20,6 +20,7 @@ import ai.socialapi.Pair;
 
 import ai.socialapi.model.Ad;
 import ai.socialapi.model.AdAccount;
+import ai.socialapi.model.AdAssetsResponse;
 import ai.socialapi.model.AdAudience;
 import ai.socialapi.model.AdAudienceInput;
 import ai.socialapi.model.AdAudienceMembersRequest;
@@ -37,6 +38,10 @@ import ai.socialapi.model.AdCreativeInput;
 import ai.socialapi.model.AdCreativesResponse;
 import ai.socialapi.model.AdInput;
 import ai.socialapi.model.AdInsightsResponse;
+import ai.socialapi.model.AdKeyword;
+import ai.socialapi.model.AdKeywordInput;
+import ai.socialapi.model.AdKeywordUpdate;
+import ai.socialapi.model.AdKeywordsResponse;
 import ai.socialapi.model.AdLead;
 import ai.socialapi.model.AdLeadForm;
 import ai.socialapi.model.AdLeadFormsResponse;
@@ -1573,6 +1578,231 @@ public class AdsApi {
   }
 
   /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APICreateAdKeywordRequest}
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword createAdKeyword(APICreateAdKeywordRequest apiRequest) throws ApiException {
+    return createAdKeyword(apiRequest, null);
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APICreateAdKeywordRequest}
+   * @param headers Optional headers to include in the request
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword createAdKeyword(APICreateAdKeywordRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String accountId = apiRequest.accountId();
+    @javax.annotation.Nonnull
+    AdKeywordInput adKeywordInput = apiRequest.adKeywordInput();
+    return createAdKeyword(accountId, adKeywordInput, headers);
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APICreateAdKeywordRequest}
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> createAdKeywordWithHttpInfo(APICreateAdKeywordRequest apiRequest) throws ApiException {
+    return createAdKeywordWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APICreateAdKeywordRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> createAdKeywordWithHttpInfo(APICreateAdKeywordRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String accountId = apiRequest.accountId();
+    AdKeywordInput adKeywordInput = apiRequest.adKeywordInput();
+    return createAdKeywordWithHttpInfo(accountId, adKeywordInput, headers);
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param adKeywordInput Keyword (required)
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword createAdKeyword(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull AdKeywordInput adKeywordInput) throws ApiException {
+    return createAdKeyword(accountId, adKeywordInput, null);
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param adKeywordInput Keyword (required)
+   * @param headers Optional headers to include in the request
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword createAdKeyword(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull AdKeywordInput adKeywordInput, Map<String, String> headers) throws ApiException {
+    ApiResponse<AdKeyword> localVarResponse = createAdKeywordWithHttpInfo(accountId, adKeywordInput, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param adKeywordInput Keyword (required)
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> createAdKeywordWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull AdKeywordInput adKeywordInput) throws ApiException {
+    return createAdKeywordWithHttpInfo(accountId, adKeywordInput, null);
+  }
+
+  /**
+   * Add keyword
+   * Adds a keyword to an ad set, or a negative keyword to an ad set or a campaign. A keyword needs &#x60;ad_set_id&#x60; and is created paused unless &#x60;status&#x60; is &#x60;active&#x60;. For a negative keyword, set &#x60;negative&#x60; to true and send &#x60;ad_set_id&#x60; or &#x60;campaign_id&#x60;, without &#x60;status&#x60; or &#x60;bid_amount&#x60;. &#x60;text&#x60; takes at most 80 characters and 10 words, and none of these characters: @ % ^ ! ( ) &#x3D; { } ; ~ &#x60; &lt; &gt; ? \\ |. An asterisk is accepted in negative keywords only. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param adKeywordInput Keyword (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> createAdKeywordWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull AdKeywordInput adKeywordInput, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createAdKeywordRequestBuilder(accountId, adKeywordInput, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("createAdKeyword", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<AdKeyword>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        AdKeyword responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AdKeyword>() {});
+        
+
+        return new ApiResponse<AdKeyword>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder createAdKeywordRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull AdKeywordInput adKeywordInput, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'accountId' is set
+    if (accountId == null) {
+      throw new ApiException(400, "Missing the required parameter 'accountId' when calling createAdKeyword");
+    }
+    // verify the required parameter 'adKeywordInput' is set
+    if (adKeywordInput == null) {
+      throw new ApiException(400, "Missing the required parameter 'adKeywordInput' when calling createAdKeyword");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/accounts/{account_id}/ads/keywords"
+        .replace("{account_id}", ApiClient.urlEncode(accountId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(adKeywordInput);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APICreateAdKeywordRequest {
+    @javax.annotation.Nonnull
+    private String accountId; // Connected ad account ID (required)
+    @javax.annotation.Nonnull
+    private AdKeywordInput adKeywordInput; // Keyword (required)
+
+    private APICreateAdKeywordRequest(Builder builder) {
+      this.accountId = builder.accountId;
+      this.adKeywordInput = builder.adKeywordInput;
+    }
+    @javax.annotation.Nonnull
+    public String accountId() {
+      return accountId;
+    }
+    @javax.annotation.Nonnull
+    public AdKeywordInput adKeywordInput() {
+      return adKeywordInput;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String accountId;
+      private AdKeywordInput adKeywordInput;
+
+      public Builder accountId(@javax.annotation.Nonnull String accountId) {
+        this.accountId = accountId;
+        return this;
+      }
+      public Builder adKeywordInput(@javax.annotation.Nonnull AdKeywordInput adKeywordInput) {
+        this.adKeywordInput = adKeywordInput;
+        return this;
+      }
+      public APICreateAdKeywordRequest build() {
+        return new APICreateAdKeywordRequest(this);
+      }
+    }
+  }
+
+  /**
    * Create ad set
    * Creates an ad set (an ad group on Google and TikTok) in a campaign. It is created paused unless status is active. No credit cost.
    * @param apiRequest {@link APICreateAdSetRequest}
@@ -2609,6 +2839,210 @@ public class AdsApi {
       }
       public APIDeleteAdCreativeRequest build() {
         return new APIDeleteAdCreativeRequest(this);
+      }
+    }
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIDeleteAdKeywordRequest}
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteAdKeyword(APIDeleteAdKeywordRequest apiRequest) throws ApiException {
+    deleteAdKeyword(apiRequest, null);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIDeleteAdKeywordRequest}
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteAdKeyword(APIDeleteAdKeywordRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String accountId = apiRequest.accountId();
+    @javax.annotation.Nonnull
+    String keywordId = apiRequest.keywordId();
+    deleteAdKeyword(accountId, keywordId, headers);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIDeleteAdKeywordRequest}
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteAdKeywordWithHttpInfo(APIDeleteAdKeywordRequest apiRequest) throws ApiException {
+    return deleteAdKeywordWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIDeleteAdKeywordRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteAdKeywordWithHttpInfo(APIDeleteAdKeywordRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String accountId = apiRequest.accountId();
+    String keywordId = apiRequest.keywordId();
+    return deleteAdKeywordWithHttpInfo(accountId, keywordId, headers);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteAdKeyword(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId) throws ApiException {
+    deleteAdKeyword(accountId, keywordId, null);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteAdKeyword(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, Map<String, String> headers) throws ApiException {
+    deleteAdKeywordWithHttpInfo(accountId, keywordId, headers);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteAdKeywordWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId) throws ApiException {
+    return deleteAdKeywordWithHttpInfo(accountId, keywordId, null);
+  }
+
+  /**
+   * Delete keyword
+   * Deletes a keyword or a negative keyword. This cannot be undone. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteAdKeywordWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = deleteAdKeywordRequestBuilder(accountId, keywordId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("deleteAdKeyword", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder deleteAdKeywordRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'accountId' is set
+    if (accountId == null) {
+      throw new ApiException(400, "Missing the required parameter 'accountId' when calling deleteAdKeyword");
+    }
+    // verify the required parameter 'keywordId' is set
+    if (keywordId == null) {
+      throw new ApiException(400, "Missing the required parameter 'keywordId' when calling deleteAdKeyword");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/accounts/{account_id}/ads/keywords/{keyword_id}"
+        .replace("{account_id}", ApiClient.urlEncode(accountId.toString()))
+        .replace("{keyword_id}", ApiClient.urlEncode(keywordId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIDeleteAdKeywordRequest {
+    @javax.annotation.Nonnull
+    private String accountId; // Connected ad account ID (required)
+    @javax.annotation.Nonnull
+    private String keywordId; // Keyword ID (required)
+
+    private APIDeleteAdKeywordRequest(Builder builder) {
+      this.accountId = builder.accountId;
+      this.keywordId = builder.keywordId;
+    }
+    @javax.annotation.Nonnull
+    public String accountId() {
+      return accountId;
+    }
+    @javax.annotation.Nonnull
+    public String keywordId() {
+      return keywordId;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String accountId;
+      private String keywordId;
+
+      public Builder accountId(@javax.annotation.Nonnull String accountId) {
+        this.accountId = accountId;
+        return this;
+      }
+      public Builder keywordId(@javax.annotation.Nonnull String keywordId) {
+        this.keywordId = keywordId;
+        return this;
+      }
+      public APIDeleteAdKeywordRequest build() {
+        return new APIDeleteAdKeywordRequest(this);
       }
     }
   }
@@ -5114,6 +5548,240 @@ public class AdsApi {
   }
 
   /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param apiRequest {@link APIListAdAssetsRequest}
+   * @return AdAssetsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdAssetsResponse listAdAssets(APIListAdAssetsRequest apiRequest) throws ApiException {
+    return listAdAssets(apiRequest, null);
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param apiRequest {@link APIListAdAssetsRequest}
+   * @param headers Optional headers to include in the request
+   * @return AdAssetsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdAssetsResponse listAdAssets(APIListAdAssetsRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String accountId = apiRequest.accountId();
+    @javax.annotation.Nonnull
+    String type = apiRequest.type();
+    return listAdAssets(accountId, type, headers);
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param apiRequest {@link APIListAdAssetsRequest}
+   * @return ApiResponse&lt;AdAssetsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdAssetsResponse> listAdAssetsWithHttpInfo(APIListAdAssetsRequest apiRequest) throws ApiException {
+    return listAdAssetsWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param apiRequest {@link APIListAdAssetsRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdAssetsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdAssetsResponse> listAdAssetsWithHttpInfo(APIListAdAssetsRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String accountId = apiRequest.accountId();
+    String type = apiRequest.type();
+    return listAdAssetsWithHttpInfo(accountId, type, headers);
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param type What to list (required)
+   * @return AdAssetsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdAssetsResponse listAdAssets(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String type) throws ApiException {
+    return listAdAssets(accountId, type, null);
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param type What to list (required)
+   * @param headers Optional headers to include in the request
+   * @return AdAssetsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdAssetsResponse listAdAssets(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String type, Map<String, String> headers) throws ApiException {
+    ApiResponse<AdAssetsResponse> localVarResponse = listAdAssetsWithHttpInfo(accountId, type, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param type What to list (required)
+   * @return ApiResponse&lt;AdAssetsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdAssetsResponse> listAdAssetsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String type) throws ApiException {
+    return listAdAssetsWithHttpInfo(accountId, type, null);
+  }
+
+  /**
+   * List ad assets
+   * Lists what an ad, a boost or a conversion on this ad account can name by id: Facebook Pages, Instagram accounts, datasets and pixels, TikTok identities, Google conversion actions, or the business that owns the ad account. Pass the returned &#x60;id&#x60; to the other ads endpoints as &#x60;options.page_id&#x60;, &#x60;options.instagram_user_id&#x60;, &#x60;options.identity_id&#x60; (with &#x60;subtype&#x60; as &#x60;options.identity_type&#x60;), or as &#x60;destination_id&#x60; when you send conversions. For a &#x60;BC_AUTH_TT&#x60; identity, also send &#x60;raw.identity_authorized_bc_id&#x60; as &#x60;options.identity_authorized_bc_id&#x60;. On &#x60;tiktok_ads&#x60;, the &#x60;id&#x60; of a dataset is for &#x60;destination_id&#x60;; for &#x60;options.pixel_id&#x60; of an ad set, send &#x60;raw.pixel_id&#x60;. &#x60;meta_ads&#x60; accounts have &#x60;page&#x60;, &#x60;instagram_account&#x60;, &#x60;dataset&#x60; and &#x60;business&#x60;. &#x60;tiktok_ads&#x60; accounts have &#x60;identity&#x60; and &#x60;dataset&#x60;. &#x60;google_ads&#x60; accounts have &#x60;conversion_action&#x60;. A type the platform does not have answers 501. The list is not paged. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param type What to list (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdAssetsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdAssetsResponse> listAdAssetsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String type, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listAdAssetsRequestBuilder(accountId, type, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("listAdAssets", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<AdAssetsResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        AdAssetsResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AdAssetsResponse>() {});
+        
+
+        return new ApiResponse<AdAssetsResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder listAdAssetsRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String type, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'accountId' is set
+    if (accountId == null) {
+      throw new ApiException(400, "Missing the required parameter 'accountId' when calling listAdAssets");
+    }
+    // verify the required parameter 'type' is set
+    if (type == null) {
+      throw new ApiException(400, "Missing the required parameter 'type' when calling listAdAssets");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/accounts/{account_id}/ads/assets"
+        .replace("{account_id}", ApiClient.urlEncode(accountId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "type";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("type", type));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIListAdAssetsRequest {
+    @javax.annotation.Nonnull
+    private String accountId; // Connected ad account ID (required)
+    @javax.annotation.Nonnull
+    private String type; // What to list (required)
+
+    private APIListAdAssetsRequest(Builder builder) {
+      this.accountId = builder.accountId;
+      this.type = builder.type;
+    }
+    @javax.annotation.Nonnull
+    public String accountId() {
+      return accountId;
+    }
+    @javax.annotation.Nonnull
+    public String type() {
+      return type;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String accountId;
+      private String type;
+
+      public Builder accountId(@javax.annotation.Nonnull String accountId) {
+        this.accountId = accountId;
+        return this;
+      }
+      public Builder type(@javax.annotation.Nonnull String type) {
+        this.type = type;
+        return this;
+      }
+      public APIListAdAssetsRequest build() {
+        return new APIListAdAssetsRequest(this);
+      }
+    }
+  }
+
+  /**
    * List audiences
    * Lists the ad account&#39;s saved audiences. No credit cost.
    * @param apiRequest {@link APIListAdAudiencesRequest}
@@ -5862,6 +6530,299 @@ public class AdsApi {
       }
       public APIListAdCreativesRequest build() {
         return new APIListAdCreativesRequest(this);
+      }
+    }
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIListAdKeywordsRequest}
+   * @return AdKeywordsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeywordsResponse listAdKeywords(APIListAdKeywordsRequest apiRequest) throws ApiException {
+    return listAdKeywords(apiRequest, null);
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIListAdKeywordsRequest}
+   * @param headers Optional headers to include in the request
+   * @return AdKeywordsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeywordsResponse listAdKeywords(APIListAdKeywordsRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String accountId = apiRequest.accountId();
+    @javax.annotation.Nullable
+    String campaignId = apiRequest.campaignId();
+    @javax.annotation.Nullable
+    String adSetId = apiRequest.adSetId();
+    @javax.annotation.Nullable
+    Long limit = apiRequest.limit();
+    @javax.annotation.Nullable
+    String cursor = apiRequest.cursor();
+    return listAdKeywords(accountId, campaignId, adSetId, limit, cursor, headers);
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIListAdKeywordsRequest}
+   * @return ApiResponse&lt;AdKeywordsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeywordsResponse> listAdKeywordsWithHttpInfo(APIListAdKeywordsRequest apiRequest) throws ApiException {
+    return listAdKeywordsWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIListAdKeywordsRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdKeywordsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeywordsResponse> listAdKeywordsWithHttpInfo(APIListAdKeywordsRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String accountId = apiRequest.accountId();
+    String campaignId = apiRequest.campaignId();
+    String adSetId = apiRequest.adSetId();
+    Long limit = apiRequest.limit();
+    String cursor = apiRequest.cursor();
+    return listAdKeywordsWithHttpInfo(accountId, campaignId, adSetId, limit, cursor, headers);
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param campaignId Only keywords of this campaign and its ad sets (optional)
+   * @param adSetId Only keywords of this ad set (optional)
+   * @param limit Page size, 1 to 100, default 20 (optional)
+   * @param cursor next_cursor from the previous page (optional)
+   * @return AdKeywordsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeywordsResponse listAdKeywords(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String campaignId, @javax.annotation.Nullable String adSetId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return listAdKeywords(accountId, campaignId, adSetId, limit, cursor, null);
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param campaignId Only keywords of this campaign and its ad sets (optional)
+   * @param adSetId Only keywords of this ad set (optional)
+   * @param limit Page size, 1 to 100, default 20 (optional)
+   * @param cursor next_cursor from the previous page (optional)
+   * @param headers Optional headers to include in the request
+   * @return AdKeywordsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeywordsResponse listAdKeywords(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String campaignId, @javax.annotation.Nullable String adSetId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    ApiResponse<AdKeywordsResponse> localVarResponse = listAdKeywordsWithHttpInfo(accountId, campaignId, adSetId, limit, cursor, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param campaignId Only keywords of this campaign and its ad sets (optional)
+   * @param adSetId Only keywords of this ad set (optional)
+   * @param limit Page size, 1 to 100, default 20 (optional)
+   * @param cursor next_cursor from the previous page (optional)
+   * @return ApiResponse&lt;AdKeywordsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeywordsResponse> listAdKeywordsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String campaignId, @javax.annotation.Nullable String adSetId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return listAdKeywordsWithHttpInfo(accountId, campaignId, adSetId, limit, cursor, null);
+  }
+
+  /**
+   * List keywords
+   * Lists the keywords of the ad account&#39;s ad sets, then the negative keywords of its campaigns. With &#x60;campaign_id&#x60;, lists the keywords of that campaign&#39;s ad sets and its own negative keywords. With &#x60;ad_set_id&#x60;, lists the keywords and negative keywords of that ad set. For impressions, clicks and spend per keyword, run a query on &#x60;keyword_view&#x60; with &#x60;POST /accounts/{account_id}/ads/query&#x60;. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param campaignId Only keywords of this campaign and its ad sets (optional)
+   * @param adSetId Only keywords of this ad set (optional)
+   * @param limit Page size, 1 to 100, default 20 (optional)
+   * @param cursor next_cursor from the previous page (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdKeywordsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeywordsResponse> listAdKeywordsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String campaignId, @javax.annotation.Nullable String adSetId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listAdKeywordsRequestBuilder(accountId, campaignId, adSetId, limit, cursor, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("listAdKeywords", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<AdKeywordsResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        AdKeywordsResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AdKeywordsResponse>() {});
+        
+
+        return new ApiResponse<AdKeywordsResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder listAdKeywordsRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String campaignId, @javax.annotation.Nullable String adSetId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'accountId' is set
+    if (accountId == null) {
+      throw new ApiException(400, "Missing the required parameter 'accountId' when calling listAdKeywords");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/accounts/{account_id}/ads/keywords"
+        .replace("{account_id}", ApiClient.urlEncode(accountId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "campaign_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("campaign_id", campaignId));
+    localVarQueryParameterBaseName = "ad_set_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("ad_set_id", adSetId));
+    localVarQueryParameterBaseName = "limit";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("limit", limit));
+    localVarQueryParameterBaseName = "cursor";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("cursor", cursor));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIListAdKeywordsRequest {
+    @javax.annotation.Nonnull
+    private String accountId; // Connected ad account ID (required)
+    @javax.annotation.Nullable
+    private String campaignId; // Only keywords of this campaign and its ad sets (optional)
+    @javax.annotation.Nullable
+    private String adSetId; // Only keywords of this ad set (optional)
+    @javax.annotation.Nullable
+    private Long limit; // Page size, 1 to 100, default 20 (optional)
+    @javax.annotation.Nullable
+    private String cursor; // next_cursor from the previous page (optional)
+
+    private APIListAdKeywordsRequest(Builder builder) {
+      this.accountId = builder.accountId;
+      this.campaignId = builder.campaignId;
+      this.adSetId = builder.adSetId;
+      this.limit = builder.limit;
+      this.cursor = builder.cursor;
+    }
+    @javax.annotation.Nonnull
+    public String accountId() {
+      return accountId;
+    }
+    @javax.annotation.Nullable
+    public String campaignId() {
+      return campaignId;
+    }
+    @javax.annotation.Nullable
+    public String adSetId() {
+      return adSetId;
+    }
+    @javax.annotation.Nullable
+    public Long limit() {
+      return limit;
+    }
+    @javax.annotation.Nullable
+    public String cursor() {
+      return cursor;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String accountId;
+      private String campaignId;
+      private String adSetId;
+      private Long limit;
+      private String cursor;
+
+      public Builder accountId(@javax.annotation.Nonnull String accountId) {
+        this.accountId = accountId;
+        return this;
+      }
+      public Builder campaignId(@javax.annotation.Nullable String campaignId) {
+        this.campaignId = campaignId;
+        return this;
+      }
+      public Builder adSetId(@javax.annotation.Nullable String adSetId) {
+        this.adSetId = adSetId;
+        return this;
+      }
+      public Builder limit(@javax.annotation.Nullable Long limit) {
+        this.limit = limit;
+        return this;
+      }
+      public Builder cursor(@javax.annotation.Nullable String cursor) {
+        this.cursor = cursor;
+        return this;
+      }
+      public APIListAdKeywordsRequest build() {
+        return new APIListAdKeywordsRequest(this);
       }
     }
   }
@@ -8693,6 +9654,255 @@ public class AdsApi {
       }
       public APIUpdateAdCampaignRequest build() {
         return new APIUpdateAdCampaignRequest(this);
+      }
+    }
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIUpdateAdKeywordRequest}
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword updateAdKeyword(APIUpdateAdKeywordRequest apiRequest) throws ApiException {
+    return updateAdKeyword(apiRequest, null);
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIUpdateAdKeywordRequest}
+   * @param headers Optional headers to include in the request
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword updateAdKeyword(APIUpdateAdKeywordRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String accountId = apiRequest.accountId();
+    @javax.annotation.Nonnull
+    String keywordId = apiRequest.keywordId();
+    @javax.annotation.Nonnull
+    AdKeywordUpdate adKeywordUpdate = apiRequest.adKeywordUpdate();
+    return updateAdKeyword(accountId, keywordId, adKeywordUpdate, headers);
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIUpdateAdKeywordRequest}
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> updateAdKeywordWithHttpInfo(APIUpdateAdKeywordRequest apiRequest) throws ApiException {
+    return updateAdKeywordWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param apiRequest {@link APIUpdateAdKeywordRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> updateAdKeywordWithHttpInfo(APIUpdateAdKeywordRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String accountId = apiRequest.accountId();
+    String keywordId = apiRequest.keywordId();
+    AdKeywordUpdate adKeywordUpdate = apiRequest.adKeywordUpdate();
+    return updateAdKeywordWithHttpInfo(accountId, keywordId, adKeywordUpdate, headers);
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @param adKeywordUpdate Fields to change (required)
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword updateAdKeyword(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, @javax.annotation.Nonnull AdKeywordUpdate adKeywordUpdate) throws ApiException {
+    return updateAdKeyword(accountId, keywordId, adKeywordUpdate, null);
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @param adKeywordUpdate Fields to change (required)
+   * @param headers Optional headers to include in the request
+   * @return AdKeyword
+   * @throws ApiException if fails to make API call
+   */
+  public AdKeyword updateAdKeyword(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, @javax.annotation.Nonnull AdKeywordUpdate adKeywordUpdate, Map<String, String> headers) throws ApiException {
+    ApiResponse<AdKeyword> localVarResponse = updateAdKeywordWithHttpInfo(accountId, keywordId, adKeywordUpdate, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @param adKeywordUpdate Fields to change (required)
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> updateAdKeywordWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, @javax.annotation.Nonnull AdKeywordUpdate adKeywordUpdate) throws ApiException {
+    return updateAdKeywordWithHttpInfo(accountId, keywordId, adKeywordUpdate, null);
+  }
+
+  /**
+   * Update keyword
+   * Pauses or resumes a keyword, or changes its bid. Fields you leave out stay as they are. To change the text or the match type, delete the keyword and add a new one. A negative keyword cannot be updated and answers 400. &#x60;google_ads&#x60; accounts only. No credit cost.
+   * @param accountId Connected ad account ID (required)
+   * @param keywordId Keyword ID (required)
+   * @param adKeywordUpdate Fields to change (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdKeyword&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdKeyword> updateAdKeywordWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, @javax.annotation.Nonnull AdKeywordUpdate adKeywordUpdate, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateAdKeywordRequestBuilder(accountId, keywordId, adKeywordUpdate, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateAdKeyword", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<AdKeyword>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        AdKeyword responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AdKeyword>() {});
+        
+
+        return new ApiResponse<AdKeyword>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateAdKeywordRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nonnull String keywordId, @javax.annotation.Nonnull AdKeywordUpdate adKeywordUpdate, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'accountId' is set
+    if (accountId == null) {
+      throw new ApiException(400, "Missing the required parameter 'accountId' when calling updateAdKeyword");
+    }
+    // verify the required parameter 'keywordId' is set
+    if (keywordId == null) {
+      throw new ApiException(400, "Missing the required parameter 'keywordId' when calling updateAdKeyword");
+    }
+    // verify the required parameter 'adKeywordUpdate' is set
+    if (adKeywordUpdate == null) {
+      throw new ApiException(400, "Missing the required parameter 'adKeywordUpdate' when calling updateAdKeyword");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/accounts/{account_id}/ads/keywords/{keyword_id}"
+        .replace("{account_id}", ApiClient.urlEncode(accountId.toString()))
+        .replace("{keyword_id}", ApiClient.urlEncode(keywordId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(adKeywordUpdate);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIUpdateAdKeywordRequest {
+    @javax.annotation.Nonnull
+    private String accountId; // Connected ad account ID (required)
+    @javax.annotation.Nonnull
+    private String keywordId; // Keyword ID (required)
+    @javax.annotation.Nonnull
+    private AdKeywordUpdate adKeywordUpdate; // Fields to change (required)
+
+    private APIUpdateAdKeywordRequest(Builder builder) {
+      this.accountId = builder.accountId;
+      this.keywordId = builder.keywordId;
+      this.adKeywordUpdate = builder.adKeywordUpdate;
+    }
+    @javax.annotation.Nonnull
+    public String accountId() {
+      return accountId;
+    }
+    @javax.annotation.Nonnull
+    public String keywordId() {
+      return keywordId;
+    }
+    @javax.annotation.Nonnull
+    public AdKeywordUpdate adKeywordUpdate() {
+      return adKeywordUpdate;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String accountId;
+      private String keywordId;
+      private AdKeywordUpdate adKeywordUpdate;
+
+      public Builder accountId(@javax.annotation.Nonnull String accountId) {
+        this.accountId = accountId;
+        return this;
+      }
+      public Builder keywordId(@javax.annotation.Nonnull String keywordId) {
+        this.keywordId = keywordId;
+        return this;
+      }
+      public Builder adKeywordUpdate(@javax.annotation.Nonnull AdKeywordUpdate adKeywordUpdate) {
+        this.adKeywordUpdate = adKeywordUpdate;
+        return this;
+      }
+      public APIUpdateAdKeywordRequest build() {
+        return new APIUpdateAdKeywordRequest(this);
       }
     }
   }

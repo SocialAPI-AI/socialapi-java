@@ -51,6 +51,9 @@ src/main/java/ai/socialapi/model/ActionOutcomeStatus.java
 src/main/java/ai/socialapi/model/ActionType.java
 src/main/java/ai/socialapi/model/Ad.java
 src/main/java/ai/socialapi/model/AdAccount.java
+src/main/java/ai/socialapi/model/AdAsset.java
+src/main/java/ai/socialapi/model/AdAssetType.java
+src/main/java/ai/socialapi/model/AdAssetsResponse.java
 src/main/java/ai/socialapi/model/AdAudience.java
 src/main/java/ai/socialapi/model/AdAudienceInput.java
 src/main/java/ai/socialapi/model/AdAudienceMember.java
@@ -74,6 +77,11 @@ src/main/java/ai/socialapi/model/AdCreativesResponse.java
 src/main/java/ai/socialapi/model/AdInput.java
 src/main/java/ai/socialapi/model/AdInsightsRecord.java
 src/main/java/ai/socialapi/model/AdInsightsResponse.java
+src/main/java/ai/socialapi/model/AdKeyword.java
+src/main/java/ai/socialapi/model/AdKeywordInput.java
+src/main/java/ai/socialapi/model/AdKeywordMatchType.java
+src/main/java/ai/socialapi/model/AdKeywordUpdate.java
+src/main/java/ai/socialapi/model/AdKeywordsResponse.java
 src/main/java/ai/socialapi/model/AdLead.java
 src/main/java/ai/socialapi/model/AdLeadField.java
 src/main/java/ai/socialapi/model/AdLeadForm.java
