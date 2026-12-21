@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -132,7 +132,7 @@ public class MigrationResponse {
   }
 
   /**
-   * Your accounts and how they map to SocialAPI. Null until started, or when your provider could not be read.
+   * Your accounts and how they map to SocialAPI.ai. Null until started, or when your provider could not be read.
    * @return assessment
    */
   @javax.annotation.Nullable
@@ -300,7 +300,7 @@ public class MigrationResponse {
   }
 
   /**
-   * Accounts already reconnected to SocialAPI.
+   * Accounts already reconnected to SocialAPI.ai.
    * @return cutOver
    */
   @javax.annotation.Nonnull

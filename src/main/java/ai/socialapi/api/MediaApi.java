@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -515,7 +515,7 @@ public class MediaApi {
   /**
    * Get a presigned media upload URL
    * Returns a presigned PUT URL for client-side media upload. Upload the file directly via HTTP PUT to the returned URL, then call POST /v1/media/:id/verify to confirm.
-   * @param mediaType MIME type (e.g. image/jpeg, video/mp4, or application/pdf for a LinkedIn document post) (required)
+   * @param mediaType MIME type of the file, such as image/jpeg, video/mp4, audio/ogg or application/pdf (required)
    * @param filename Original filename (required)
    * @return MediaUploadInfoResponse
    * @throws ApiException if fails to make API call
@@ -527,7 +527,7 @@ public class MediaApi {
   /**
    * Get a presigned media upload URL
    * Returns a presigned PUT URL for client-side media upload. Upload the file directly via HTTP PUT to the returned URL, then call POST /v1/media/:id/verify to confirm.
-   * @param mediaType MIME type (e.g. image/jpeg, video/mp4, or application/pdf for a LinkedIn document post) (required)
+   * @param mediaType MIME type of the file, such as image/jpeg, video/mp4, audio/ogg or application/pdf (required)
    * @param filename Original filename (required)
    * @param headers Optional headers to include in the request
    * @return MediaUploadInfoResponse
@@ -541,7 +541,7 @@ public class MediaApi {
   /**
    * Get a presigned media upload URL
    * Returns a presigned PUT URL for client-side media upload. Upload the file directly via HTTP PUT to the returned URL, then call POST /v1/media/:id/verify to confirm.
-   * @param mediaType MIME type (e.g. image/jpeg, video/mp4, or application/pdf for a LinkedIn document post) (required)
+   * @param mediaType MIME type of the file, such as image/jpeg, video/mp4, audio/ogg or application/pdf (required)
    * @param filename Original filename (required)
    * @return ApiResponse&lt;MediaUploadInfoResponse&gt;
    * @throws ApiException if fails to make API call
@@ -553,7 +553,7 @@ public class MediaApi {
   /**
    * Get a presigned media upload URL
    * Returns a presigned PUT URL for client-side media upload. Upload the file directly via HTTP PUT to the returned URL, then call POST /v1/media/:id/verify to confirm.
-   * @param mediaType MIME type (e.g. image/jpeg, video/mp4, or application/pdf for a LinkedIn document post) (required)
+   * @param mediaType MIME type of the file, such as image/jpeg, video/mp4, audio/ogg or application/pdf (required)
    * @param filename Original filename (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;MediaUploadInfoResponse&gt;
@@ -657,7 +657,7 @@ public class MediaApi {
 
   public static final class APIGetMediaUploadUrlRequest {
     @javax.annotation.Nonnull
-    private String mediaType; // MIME type (e.g. image/jpeg, video/mp4, or application/pdf for a LinkedIn document post) (required)
+    private String mediaType; // MIME type of the file, such as image/jpeg, video/mp4, audio/ogg or application/pdf (required)
     @javax.annotation.Nonnull
     private String filename; // Original filename (required)
 

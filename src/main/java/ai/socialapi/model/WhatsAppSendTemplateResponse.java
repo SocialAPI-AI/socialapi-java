@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -101,7 +101,7 @@ public class WhatsAppSendTemplateResponse {
   }
 
   /**
-   * MessageID is the SocialAPI message ID for the send, matching the \&quot;id\&quot; field on the dm.status.* webhooks for this message. Empty when WhatsApp returned no wamid or no canonical wa_id, since an ID built from half the pair would collide across conversations.
+   * MessageID is the SocialAPI.ai message ID for the send, matching the \&quot;id\&quot; field on the dm.status.* webhooks for this message. Empty when WhatsApp returned no wamid or no canonical wa_id, since an ID built from half the pair would collide across conversations.
    * @return messageId
    */
   @javax.annotation.Nullable

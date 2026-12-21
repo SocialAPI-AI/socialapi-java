@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -229,7 +229,7 @@ public class PlatformConstraints {
   }
 
   /**
-   * Which video cover options SocialAPI sends to the platform on a video post.
+   * Which video cover options SocialAPI.ai sends to the platform on a video post.
    * @return videoCover
    */
   @javax.annotation.Nonnull

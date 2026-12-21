@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -19,6 +19,8 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.socialapi.model.ConversationCapabilities;
+import ai.socialapi.model.LastMessageAttachment;
 import ai.socialapi.model.Platform;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -36,10 +38,12 @@ import ai.socialapi.ApiClient;
  */
 @JsonPropertyOrder({
   InboxConversation.JSON_PROPERTY_ACCOUNT_ID,
+  InboxConversation.JSON_PROPERTY_CAPABILITIES,
   InboxConversation.JSON_PROPERTY_CREATED_AT,
   InboxConversation.JSON_PROPERTY_ID,
   InboxConversation.JSON_PROPERTY_LAST_MESSAGE,
   InboxConversation.JSON_PROPERTY_LAST_MESSAGE_AT,
+  InboxConversation.JSON_PROPERTY_LAST_MESSAGE_ATTACHMENT,
   InboxConversation.JSON_PROPERTY_PAGE_ID,
   InboxConversation.JSON_PROPERTY_PARTICIPANT_ID,
   InboxConversation.JSON_PROPERTY_PARTICIPANT_NAME,
@@ -57,6 +61,10 @@ public class InboxConversation {
   @javax.annotation.Nonnull
   private String accountId;
 
+  public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
+  @javax.annotation.Nonnull
+  private ConversationCapabilities capabilities;
+
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   @javax.annotation.Nonnull
   private OffsetDateTime createdAt;
@@ -72,6 +80,10 @@ public class InboxConversation {
   public static final String JSON_PROPERTY_LAST_MESSAGE_AT = "last_message_at";
   @javax.annotation.Nullable
   private OffsetDateTime lastMessageAt;
+
+  public static final String JSON_PROPERTY_LAST_MESSAGE_ATTACHMENT = "last_message_attachment";
+  @javax.annotation.Nullable
+  private LastMessageAttachment lastMessageAttachment;
 
   public static final String JSON_PROPERTY_PAGE_ID = "page_id";
   @javax.annotation.Nullable
@@ -137,6 +149,30 @@ public class InboxConversation {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAccountId(@javax.annotation.Nonnull String accountId) {
     this.accountId = accountId;
+  }
+
+
+  public InboxConversation capabilities(@javax.annotation.Nonnull ConversationCapabilities capabilities) {
+    this.capabilities = capabilities;
+    return this;
+  }
+
+  /**
+   * Capabilities is what you can send and do in this conversation.
+   * @return capabilities
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_CAPABILITIES, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public ConversationCapabilities getCapabilities() {
+    return capabilities;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CAPABILITIES, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setCapabilities(@javax.annotation.Nonnull ConversationCapabilities capabilities) {
+    this.capabilities = capabilities;
   }
 
 
@@ -233,6 +269,30 @@ public class InboxConversation {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setLastMessageAt(@javax.annotation.Nullable OffsetDateTime lastMessageAt) {
     this.lastMessageAt = lastMessageAt;
+  }
+
+
+  public InboxConversation lastMessageAttachment(@javax.annotation.Nullable LastMessageAttachment lastMessageAttachment) {
+    this.lastMessageAttachment = lastMessageAttachment;
+    return this;
+  }
+
+  /**
+   * LastMessageAttachment is the first attachment of the latest message, or null when that message has none.
+   * @return lastMessageAttachment
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_LAST_MESSAGE_ATTACHMENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public LastMessageAttachment getLastMessageAttachment() {
+    return lastMessageAttachment;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LAST_MESSAGE_ATTACHMENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setLastMessageAttachment(@javax.annotation.Nullable LastMessageAttachment lastMessageAttachment) {
+    this.lastMessageAttachment = lastMessageAttachment;
   }
 
 
@@ -489,10 +549,12 @@ public class InboxConversation {
     }
     InboxConversation inboxConversation = (InboxConversation) o;
     return Objects.equals(this.accountId, inboxConversation.accountId) &&
+        Objects.equals(this.capabilities, inboxConversation.capabilities) &&
         Objects.equals(this.createdAt, inboxConversation.createdAt) &&
         Objects.equals(this.id, inboxConversation.id) &&
         Objects.equals(this.lastMessage, inboxConversation.lastMessage) &&
         Objects.equals(this.lastMessageAt, inboxConversation.lastMessageAt) &&
+        Objects.equals(this.lastMessageAttachment, inboxConversation.lastMessageAttachment) &&
         Objects.equals(this.pageId, inboxConversation.pageId) &&
         Objects.equals(this.participantId, inboxConversation.participantId) &&
         Objects.equals(this.participantName, inboxConversation.participantName) &&
@@ -507,7 +569,7 @@ public class InboxConversation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, createdAt, id, lastMessage, lastMessageAt, pageId, participantId, participantName, participantPicture, platform, platformId, status, unreadCount, updatedAt, userId);
+    return Objects.hash(accountId, capabilities, createdAt, id, lastMessage, lastMessageAt, lastMessageAttachment, pageId, participantId, participantName, participantPicture, platform, platformId, status, unreadCount, updatedAt, userId);
   }
 
   @Override
@@ -515,10 +577,12 @@ public class InboxConversation {
     StringBuilder sb = new StringBuilder();
     sb.append("class InboxConversation {\n");
     sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
+    sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    lastMessage: ").append(toIndentedString(lastMessage)).append("\n");
     sb.append("    lastMessageAt: ").append(toIndentedString(lastMessageAt)).append("\n");
+    sb.append("    lastMessageAttachment: ").append(toIndentedString(lastMessageAttachment)).append("\n");
     sb.append("    pageId: ").append(toIndentedString(pageId)).append("\n");
     sb.append("    participantId: ").append(toIndentedString(participantId)).append("\n");
     sb.append("    participantName: ").append(toIndentedString(participantName)).append("\n");
@@ -578,6 +642,11 @@ public class InboxConversation {
       joiner.add(String.format(java.util.Locale.ROOT, "%saccount_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAccountId()))));
     }
 
+    // add `capabilities` to the URL query string
+    if (getCapabilities() != null) {
+      joiner.add(getCapabilities().toUrlQueryString(prefix + "capabilities" + suffix));
+    }
+
     // add `created_at` to the URL query string
     if (getCreatedAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%screated_at%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCreatedAt()))));
@@ -596,6 +665,11 @@ public class InboxConversation {
     // add `last_message_at` to the URL query string
     if (getLastMessageAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%slast_message_at%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLastMessageAt()))));
+    }
+
+    // add `last_message_attachment` to the URL query string
+    if (getLastMessageAttachment() != null) {
+      joiner.add(getLastMessageAttachment().toUrlQueryString(prefix + "last_message_attachment" + suffix));
     }
 
     // add `page_id` to the URL query string

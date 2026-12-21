@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -19,6 +19,8 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.socialapi.model.MessageAttachment;
+import ai.socialapi.model.MessageReaction;
 import ai.socialapi.model.MessageReply;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -26,7 +28,9 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -37,11 +41,13 @@ import ai.socialapi.ApiClient;
 @JsonPropertyOrder({
   InboxMessage.JSON_PROPERTY_ATTACHMENT_TYPE,
   InboxMessage.JSON_PROPERTY_ATTACHMENT_URL,
+  InboxMessage.JSON_PROPERTY_ATTACHMENTS,
   InboxMessage.JSON_PROPERTY_CONVERSATION_ID,
   InboxMessage.JSON_PROPERTY_CREATED_AT,
   InboxMessage.JSON_PROPERTY_DIRECTION,
   InboxMessage.JSON_PROPERTY_ID,
   InboxMessage.JSON_PROPERTY_PLATFORM_ID,
+  InboxMessage.JSON_PROPERTY_REACTIONS,
   InboxMessage.JSON_PROPERTY_REPLY_TO,
   InboxMessage.JSON_PROPERTY_SENDER_ID,
   InboxMessage.JSON_PROPERTY_SENDER_NAME,
@@ -58,6 +64,10 @@ public class InboxMessage {
   public static final String JSON_PROPERTY_ATTACHMENT_URL = "attachment_url";
   @javax.annotation.Nullable
   private String attachmentUrl;
+
+  public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
+  @javax.annotation.Nonnull
+  private List<MessageAttachment> attachments;
 
   public static final String JSON_PROPERTY_CONVERSATION_ID = "conversation_id";
   @javax.annotation.Nonnull
@@ -78,6 +88,10 @@ public class InboxMessage {
   public static final String JSON_PROPERTY_PLATFORM_ID = "platform_id";
   @javax.annotation.Nonnull
   private String platformId;
+
+  public static final String JSON_PROPERTY_REACTIONS = "reactions";
+  @javax.annotation.Nonnull
+  private List<MessageReaction> reactions;
 
   public static final String JSON_PROPERTY_REPLY_TO = "reply_to";
   @javax.annotation.Nullable
@@ -112,7 +126,7 @@ public class InboxMessage {
   }
 
   /**
-   * Get attachmentType
+   * AttachmentType is the platform&#39;s own label for the first attachment, such as document or share. Use the type in attachments for a normalized value.
    * @return attachmentType
    */
   @javax.annotation.Nullable
@@ -136,7 +150,7 @@ public class InboxMessage {
   }
 
   /**
-   * Get attachmentUrl
+   * AttachmentURL is the URL of the first attachment.
    * @return attachmentUrl
    */
   @javax.annotation.Nullable
@@ -151,6 +165,38 @@ public class InboxMessage {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAttachmentUrl(@javax.annotation.Nullable String attachmentUrl) {
     this.attachmentUrl = attachmentUrl;
+  }
+
+
+  public InboxMessage attachments(@javax.annotation.Nonnull List<MessageAttachment> attachments) {
+    this.attachments = attachments;
+    return this;
+  }
+
+  public InboxMessage addAttachmentsItem(MessageAttachment attachmentsItem) {
+    if (this.attachments == null) {
+      this.attachments = new ArrayList<>();
+    }
+    this.attachments.add(attachmentsItem);
+    return this;
+  }
+
+  /**
+   * Attachments lists every attachment of the message, empty when there is none.
+   * @return attachments
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_ATTACHMENTS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<MessageAttachment> getAttachments() {
+    return attachments;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ATTACHMENTS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setAttachments(@javax.annotation.Nonnull List<MessageAttachment> attachments) {
+    this.attachments = attachments;
   }
 
 
@@ -271,6 +317,38 @@ public class InboxMessage {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setPlatformId(@javax.annotation.Nonnull String platformId) {
     this.platformId = platformId;
+  }
+
+
+  public InboxMessage reactions(@javax.annotation.Nonnull List<MessageReaction> reactions) {
+    this.reactions = reactions;
+    return this;
+  }
+
+  public InboxMessage addReactionsItem(MessageReaction reactionsItem) {
+    if (this.reactions == null) {
+      this.reactions = new ArrayList<>();
+    }
+    this.reactions.add(reactionsItem);
+    return this;
+  }
+
+  /**
+   * Reactions lists the emojis on the message, at most one from each side.
+   * @return reactions
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_REACTIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<MessageReaction> getReactions() {
+    return reactions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_REACTIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setReactions(@javax.annotation.Nonnull List<MessageReaction> reactions) {
+    this.reactions = reactions;
   }
 
 
@@ -432,11 +510,13 @@ public class InboxMessage {
     InboxMessage inboxMessage = (InboxMessage) o;
     return Objects.equals(this.attachmentType, inboxMessage.attachmentType) &&
         Objects.equals(this.attachmentUrl, inboxMessage.attachmentUrl) &&
+        Objects.equals(this.attachments, inboxMessage.attachments) &&
         Objects.equals(this.conversationId, inboxMessage.conversationId) &&
         Objects.equals(this.createdAt, inboxMessage.createdAt) &&
         Objects.equals(this.direction, inboxMessage.direction) &&
         Objects.equals(this.id, inboxMessage.id) &&
         Objects.equals(this.platformId, inboxMessage.platformId) &&
+        Objects.equals(this.reactions, inboxMessage.reactions) &&
         Objects.equals(this.replyTo, inboxMessage.replyTo) &&
         Objects.equals(this.senderId, inboxMessage.senderId) &&
         Objects.equals(this.senderName, inboxMessage.senderName) &&
@@ -447,7 +527,7 @@ public class InboxMessage {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attachmentType, attachmentUrl, conversationId, createdAt, direction, id, platformId, replyTo, senderId, senderName, status, statusUpdatedAt, text);
+    return Objects.hash(attachmentType, attachmentUrl, attachments, conversationId, createdAt, direction, id, platformId, reactions, replyTo, senderId, senderName, status, statusUpdatedAt, text);
   }
 
   @Override
@@ -456,11 +536,13 @@ public class InboxMessage {
     sb.append("class InboxMessage {\n");
     sb.append("    attachmentType: ").append(toIndentedString(attachmentType)).append("\n");
     sb.append("    attachmentUrl: ").append(toIndentedString(attachmentUrl)).append("\n");
+    sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
     sb.append("    conversationId: ").append(toIndentedString(conversationId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    platformId: ").append(toIndentedString(platformId)).append("\n");
+    sb.append("    reactions: ").append(toIndentedString(reactions)).append("\n");
     sb.append("    replyTo: ").append(toIndentedString(replyTo)).append("\n");
     sb.append("    senderId: ").append(toIndentedString(senderId)).append("\n");
     sb.append("    senderName: ").append(toIndentedString(senderName)).append("\n");
@@ -521,6 +603,16 @@ public class InboxMessage {
       joiner.add(String.format(java.util.Locale.ROOT, "%sattachment_url%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAttachmentUrl()))));
     }
 
+    // add `attachments` to the URL query string
+    if (getAttachments() != null) {
+      for (int i = 0; i < getAttachments().size(); i++) {
+        if (getAttachments().get(i) != null) {
+          joiner.add(getAttachments().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sattachments%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
     // add `conversation_id` to the URL query string
     if (getConversationId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sconversation_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getConversationId()))));
@@ -544,6 +636,16 @@ public class InboxMessage {
     // add `platform_id` to the URL query string
     if (getPlatformId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%splatform_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPlatformId()))));
+    }
+
+    // add `reactions` to the URL query string
+    if (getReactions() != null) {
+      for (int i = 0; i < getReactions().size(); i++) {
+        if (getReactions().get(i) != null) {
+          joiner.add(getReactions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sreactions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `reply_to` to the URL query string

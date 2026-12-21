@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -155,7 +155,7 @@ public class CreateInviteRequest {
   }
 
   /**
-   * Set to true to connect the profile through the Google login of manager_email instead of the login of the person who opens the link. That person only signs in to add manager_email as a manager. The profile is connected to the brand, and account.connected is sent, once manager_email has access to it. Requires manager_email to be the email of a Google login you already connected to SocialAPI, otherwise the request fails with validation.manager_login_required. Follow the result in manager_invite of GET /v1/invites.
+   * Set to true to connect the profile through the Google login of manager_email instead of the login of the person who opens the link. That person only signs in to add manager_email as a manager. The profile is connected to the brand, and account.connected is sent, once manager_email has access to it. Requires manager_email to be the email of a Google login you already connected to SocialAPI.ai, otherwise the request fails with validation.manager_login_required. Follow the result in manager_invite of GET /v1/invites.
    * @return managerOnly
    */
   @javax.annotation.Nullable

@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -23,7 +23,7 @@ import ai.socialapi.model.CommentsWithCapsListResponse;
 import ai.socialapi.model.ErrorResponse;
 import ai.socialapi.model.HideCommentRequest;
 import ai.socialapi.model.PrivateReplyRequest;
-import ai.socialapi.model.ReplyToCommentRequest;
+import ai.socialapi.model.ReplyCommentRequest;
 import ai.socialapi.model.ReplyToCommentSuccessResponse;
 import ai.socialapi.model.SuccessResponse;
 
@@ -1943,7 +1943,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @return ReplyToCommentSuccessResponse
    * @throws ApiException if fails to make API call
@@ -1954,7 +1954,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @param headers Optional headers to include in the request
    * @return ReplyToCommentSuccessResponse
@@ -1964,13 +1964,13 @@ public class InboxCommentsApi {
     @javax.annotation.Nonnull
     String postId = apiRequest.postId();
     @javax.annotation.Nonnull
-    ReplyToCommentRequest replyToCommentRequest = apiRequest.replyToCommentRequest();
-    return replyToComment(postId, replyToCommentRequest, headers);
+    ReplyCommentRequest replyCommentRequest = apiRequest.replyCommentRequest();
+    return replyToComment(postId, replyCommentRequest, headers);
   }
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1981,7 +1981,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
@@ -1989,59 +1989,59 @@ public class InboxCommentsApi {
    */
   public ApiResponse<ReplyToCommentSuccessResponse> replyToCommentWithHttpInfo(APIReplyToCommentRequest apiRequest, Map<String, String> headers) throws ApiException {
     String postId = apiRequest.postId();
-    ReplyToCommentRequest replyToCommentRequest = apiRequest.replyToCommentRequest();
-    return replyToCommentWithHttpInfo(postId, replyToCommentRequest, headers);
+    ReplyCommentRequest replyCommentRequest = apiRequest.replyCommentRequest();
+    return replyToCommentWithHttpInfo(postId, replyCommentRequest, headers);
   }
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param postId Platform post ID (required)
-   * @param replyToCommentRequest Reply content (required)
+   * @param replyCommentRequest Reply content (required)
    * @return ReplyToCommentSuccessResponse
    * @throws ApiException if fails to make API call
    */
-  public ReplyToCommentSuccessResponse replyToComment(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyToCommentRequest replyToCommentRequest) throws ApiException {
-    return replyToComment(postId, replyToCommentRequest, null);
+  public ReplyToCommentSuccessResponse replyToComment(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyCommentRequest replyCommentRequest) throws ApiException {
+    return replyToComment(postId, replyCommentRequest, null);
   }
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param postId Platform post ID (required)
-   * @param replyToCommentRequest Reply content (required)
+   * @param replyCommentRequest Reply content (required)
    * @param headers Optional headers to include in the request
    * @return ReplyToCommentSuccessResponse
    * @throws ApiException if fails to make API call
    */
-  public ReplyToCommentSuccessResponse replyToComment(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyToCommentRequest replyToCommentRequest, Map<String, String> headers) throws ApiException {
-    ApiResponse<ReplyToCommentSuccessResponse> localVarResponse = replyToCommentWithHttpInfo(postId, replyToCommentRequest, headers);
+  public ReplyToCommentSuccessResponse replyToComment(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyCommentRequest replyCommentRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<ReplyToCommentSuccessResponse> localVarResponse = replyToCommentWithHttpInfo(postId, replyCommentRequest, headers);
     return localVarResponse.getData();
   }
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param postId Platform post ID (required)
-   * @param replyToCommentRequest Reply content (required)
+   * @param replyCommentRequest Reply content (required)
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ReplyToCommentSuccessResponse> replyToCommentWithHttpInfo(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyToCommentRequest replyToCommentRequest) throws ApiException {
-    return replyToCommentWithHttpInfo(postId, replyToCommentRequest, null);
+  public ApiResponse<ReplyToCommentSuccessResponse> replyToCommentWithHttpInfo(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyCommentRequest replyCommentRequest) throws ApiException {
+    return replyToCommentWithHttpInfo(postId, replyCommentRequest, null);
   }
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
    * @param postId Platform post ID (required)
-   * @param replyToCommentRequest Reply content (required)
+   * @param replyCommentRequest Reply content (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ReplyToCommentSuccessResponse> replyToCommentWithHttpInfo(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyToCommentRequest replyToCommentRequest, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = replyToCommentRequestBuilder(postId, replyToCommentRequest, headers);
+  public ApiResponse<ReplyToCommentSuccessResponse> replyToCommentWithHttpInfo(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyCommentRequest replyCommentRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = replyToCommentRequestBuilder(postId, replyCommentRequest, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -2088,14 +2088,14 @@ public class InboxCommentsApi {
     }
   }
 
-  private HttpRequest.Builder replyToCommentRequestBuilder(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyToCommentRequest replyToCommentRequest, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder replyToCommentRequestBuilder(@javax.annotation.Nonnull String postId, @javax.annotation.Nonnull ReplyCommentRequest replyCommentRequest, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'postId' is set
     if (postId == null) {
       throw new ApiException(400, "Missing the required parameter 'postId' when calling replyToComment");
     }
-    // verify the required parameter 'replyToCommentRequest' is set
-    if (replyToCommentRequest == null) {
-      throw new ApiException(400, "Missing the required parameter 'replyToCommentRequest' when calling replyToComment");
+    // verify the required parameter 'replyCommentRequest' is set
+    if (replyCommentRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'replyCommentRequest' when calling replyToComment");
     }
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -2109,7 +2109,7 @@ public class InboxCommentsApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     try {
-      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(replyToCommentRequest);
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(replyCommentRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
@@ -2130,19 +2130,19 @@ public class InboxCommentsApi {
     @javax.annotation.Nonnull
     private String postId; // Platform post ID (required)
     @javax.annotation.Nonnull
-    private ReplyToCommentRequest replyToCommentRequest; // Reply content (required)
+    private ReplyCommentRequest replyCommentRequest; // Reply content (required)
 
     private APIReplyToCommentRequest(Builder builder) {
       this.postId = builder.postId;
-      this.replyToCommentRequest = builder.replyToCommentRequest;
+      this.replyCommentRequest = builder.replyCommentRequest;
     }
     @javax.annotation.Nonnull
     public String postId() {
       return postId;
     }
     @javax.annotation.Nonnull
-    public ReplyToCommentRequest replyToCommentRequest() {
-      return replyToCommentRequest;
+    public ReplyCommentRequest replyCommentRequest() {
+      return replyCommentRequest;
     }
     public static Builder newBuilder() {
       return new Builder();
@@ -2150,14 +2150,14 @@ public class InboxCommentsApi {
 
     public static class Builder {
       private String postId;
-      private ReplyToCommentRequest replyToCommentRequest;
+      private ReplyCommentRequest replyCommentRequest;
 
       public Builder postId(@javax.annotation.Nonnull String postId) {
         this.postId = postId;
         return this;
       }
-      public Builder replyToCommentRequest(@javax.annotation.Nonnull ReplyToCommentRequest replyToCommentRequest) {
-        this.replyToCommentRequest = replyToCommentRequest;
+      public Builder replyCommentRequest(@javax.annotation.Nonnull ReplyCommentRequest replyCommentRequest) {
+        this.replyCommentRequest = replyCommentRequest;
         return this;
       }
       public APIReplyToCommentRequest build() {

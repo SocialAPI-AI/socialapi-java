@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -624,7 +624,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param apiRequest {@link APIDeregisterWhatsappPhoneNumberRequest}
    * @throws ApiException if fails to make API call
    */
@@ -634,7 +634,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param apiRequest {@link APIDeregisterWhatsappPhoneNumberRequest}
    * @param headers Optional headers to include in the request
    * @throws ApiException if fails to make API call
@@ -647,7 +647,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param apiRequest {@link APIDeregisterWhatsappPhoneNumberRequest}
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -658,7 +658,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param apiRequest {@link APIDeregisterWhatsappPhoneNumberRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;
@@ -671,7 +671,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @throws ApiException if fails to make API call
    */
@@ -681,7 +681,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @param headers Optional headers to include in the request
    * @throws ApiException if fails to make API call
@@ -692,7 +692,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -703,7 +703,7 @@ public class WhatsAppApi {
 
   /**
    * Deregister a phone number from WhatsApp Business
-   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI; the account remains until it is disconnected explicitly.
+   * Releases the phone number from WhatsApp Business, freeing it for use with another Business Solution Provider (BSP). This does not delete the connected account on SocialAPI.ai; the account remains until it is disconnected explicitly.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;
@@ -2061,7 +2061,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param apiRequest {@link APISendWhatsappTemplateRequest}
    * @return WhatsAppSendTemplateResponse
    * @throws ApiException if fails to make API call
@@ -2072,7 +2072,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param apiRequest {@link APISendWhatsappTemplateRequest}
    * @param headers Optional headers to include in the request
    * @return WhatsAppSendTemplateResponse
@@ -2088,7 +2088,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param apiRequest {@link APISendWhatsappTemplateRequest}
    * @return ApiResponse&lt;WhatsAppSendTemplateResponse&gt;
    * @throws ApiException if fails to make API call
@@ -2099,7 +2099,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param apiRequest {@link APISendWhatsappTemplateRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;WhatsAppSendTemplateResponse&gt;
@@ -2113,7 +2113,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @param whatsAppSendTemplateRequest Recipient, template name, language, and components (required)
    * @return WhatsAppSendTemplateResponse
@@ -2125,7 +2125,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @param whatsAppSendTemplateRequest Recipient, template name, language, and components (required)
    * @param headers Optional headers to include in the request
@@ -2139,7 +2139,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @param whatsAppSendTemplateRequest Recipient, template name, language, and components (required)
    * @return ApiResponse&lt;WhatsAppSendTemplateResponse&gt;
@@ -2151,7 +2151,7 @@ public class WhatsAppApi {
 
   /**
    * Send a template message
-   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+   * Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&#39;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
    * @param accountId Connected account ID (sapi_acc_...) (required)
    * @param whatsAppSendTemplateRequest Recipient, template name, language, and components (required)
    * @param headers Optional headers to include in the request

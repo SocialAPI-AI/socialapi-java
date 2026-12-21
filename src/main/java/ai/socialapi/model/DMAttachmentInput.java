@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -120,7 +120,7 @@ public class DMAttachmentInput {
   }
 
   /**
-   * SourceType selects how Source is interpreted:   - \&quot;url\&quot;: Source is a publicly reachable media URL the platform fetches directly.   - \&quot;media_id\&quot;: Source is a file id in your SocialAPI media library     (GET /v1/media).   - \&quot;platform_attachment_id\&quot;: Source is an id of media already uploaded to the     target platform (for example a Meta attachment_id) to reuse without re-upload.
+   * SourceType selects how Source is interpreted:   - \&quot;url\&quot;: Source is a publicly reachable media URL the platform fetches directly.   - \&quot;media_id\&quot;: Source is a file id in your SocialAPI.ai media library     (GET /v1/media).   - \&quot;platform_attachment_id\&quot;: Source is an id of media already uploaded to the     target platform (for example a Meta attachment_id) to reuse without re-upload.
    * @return sourceType
    */
   @javax.annotation.Nonnull
@@ -168,7 +168,7 @@ public class DMAttachmentInput {
   }
 
   /**
-   * Voice sends an audio attachment as a native voice note (waveform and playback-speed controls) instead of a file bubble. WhatsApp only, and only for audio whose file is Ogg encoded with the OPUS codec; WhatsApp rejects any other container or codec. Ignored on other platforms.
+   * Voice sends an audio attachment as a voice note. With a media_id source, a recording of up to 5 minutes and 25 MB in WebM, MKV, Ogg, MP4, M4A, MOV, 3GP, 3G2, MP3, AAC, WAV, AMR or FLAC is converted for the platform: it arrives as a native voice note on WhatsApp and Telegram, and as audio on Instagram and Facebook. Any other recording answers 400 validation.voice_note_invalid. With a url source the file is sent as it is, so on WhatsApp and Telegram it must be Ogg encoded with the OPUS codec. Ignored on other platforms.
    * @return voice
    */
   @javax.annotation.Nullable

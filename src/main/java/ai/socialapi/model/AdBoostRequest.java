@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -262,7 +262,7 @@ public class AdBoostRequest {
   }
 
   /**
-   * The platform&#39;s own post id, for a post not published through SocialAPI.
+   * The platform&#39;s own post id, for a post not published through SocialAPI.ai.
    * @return platformPostId
    */
   @javax.annotation.Nullable
@@ -286,7 +286,7 @@ public class AdBoostRequest {
   }
 
   /**
-   * SocialAPI post id of a published post on a platform this ad account can promote (Facebook or Instagram for meta_ads, TikTok for tiktok_ads).
+   * SocialAPI.ai post id of a published post on a platform this ad account can promote (Facebook or Instagram for meta_ads, TikTok for tiktok_ads).
    * @return postId
    */
   @javax.annotation.Nullable

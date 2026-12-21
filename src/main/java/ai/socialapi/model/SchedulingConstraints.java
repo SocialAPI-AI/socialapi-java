@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -55,7 +55,7 @@ public class SchedulingConstraints {
   }
 
   /**
-   * Mode reflects the platform&#39;s native scheduling support: \&quot;native\&quot; when the platform can schedule the post itself, \&quot;server_side\&quot; when the platform has no native scheduling and SocialAPI holds the post and publishes it at the scheduled time. Regardless of mode, scheduled_at is accepted whenever Supported is true. Empty when Supported is false.
+   * Mode reflects the platform&#39;s native scheduling support: \&quot;native\&quot; when the platform can schedule the post itself, \&quot;server_side\&quot; when the platform has no native scheduling and SocialAPI.ai holds the post and publishes it at the scheduled time. Regardless of mode, scheduled_at is accepted whenever Supported is true. Empty when Supported is false.
    * @return mode
    */
   @javax.annotation.Nullable

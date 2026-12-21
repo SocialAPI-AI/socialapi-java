@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -210,7 +210,7 @@ public class Interaction {
   }
 
   /**
-   * [optional] SocialAPI conversation ID; set on Facebook, Instagram, WhatsApp and Telegram DMs that belong to a conversation
+   * [optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp and Telegram DMs that belong to a conversation
    * @return conversationId
    */
   @javax.annotation.Nullable
@@ -234,7 +234,7 @@ public class Interaction {
   }
 
   /**
-   * [always] SocialAPI interaction ID (sapi_cmt_/sapi_rev_/sapi_dm_/sapi_mnt_ prefix)
+   * [always] SocialAPI.ai interaction ID (sapi_cmt_/sapi_rev_/sapi_dm_/sapi_mnt_ prefix)
    * @return id
    */
   @javax.annotation.Nonnull
@@ -290,7 +290,7 @@ public class Interaction {
   }
 
   /**
-   * [platform: facebook] SocialAPI page ID identifying which Page received the event. Set for Facebook Page-scoped events; empty for platforms without a multi-page account model (e.g. Instagram), where account_id already identifies the account.
+   * [platform: facebook] SocialAPI.ai page ID identifying which Page received the event. Set for Facebook Page-scoped events; empty for platforms without a multi-page account model (e.g. Instagram), where account_id already identifies the account.
    * @return pageId
    */
   @javax.annotation.Nullable
@@ -362,7 +362,7 @@ public class Interaction {
   }
 
   /**
-   * [optional] Platform-native message id, byte-identical to the platform_id of the matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook and WhatsApp dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a delivered event can be joined to a message from that endpoint: id is a SocialAPI interaction id, which the messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral, which has no platform message id.
+   * [optional] Platform-native message id, byte-identical to the platform_id of the matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook and WhatsApp dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral, which has no platform message id.
    * @return platformId
    */
   @javax.annotation.Nullable
@@ -410,7 +410,7 @@ public class Interaction {
   }
 
   /**
-   * [optional] SocialAPI post ID; empty when the interaction is not linked to a post
+   * [optional] SocialAPI.ai post ID; empty when the interaction is not linked to a post
    * @return postId
    */
   @javax.annotation.Nullable

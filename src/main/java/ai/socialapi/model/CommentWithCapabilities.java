@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -364,7 +364,7 @@ public class CommentWithCapabilities {
   }
 
   /**
-   * ID is the canonical SocialAPI interaction id (sapi_cmt_…). Prefer it over platform_id, which is retained for backward compatibility.
+   * ID is the canonical SocialAPI.ai interaction id (sapi_cmt_…). Prefer it over platform_id, which is retained for backward compatibility.
    * @return id
    */
   @javax.annotation.Nonnull
@@ -460,7 +460,7 @@ public class CommentWithCapabilities {
   }
 
   /**
-   * LikedByViewer is true when the connected account has liked this comment. LinkedIn reports it directly. Instagram and Facebook do not report it on the comment read, so there it means \&quot;liked through SocialAPI\&quot;: a like made in the platform&#39;s own app is not reflected.
+   * LikedByViewer is true when the connected account has liked this comment. LinkedIn reports it directly. Instagram and Facebook do not report it on the comment read, so there it means \&quot;liked through SocialAPI.ai\&quot;: a like made in the platform&#39;s own app is not reflected.
    * @return likedByViewer
    */
   @javax.annotation.Nonnull

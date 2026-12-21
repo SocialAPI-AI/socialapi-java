@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -30,85 +30,32 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import ai.socialapi.ApiClient;
 /**
- * ReplyToCommentRequest
+ * UpdateSavedReplyParams
  */
 @JsonPropertyOrder({
-  ReplyToCommentRequest.JSON_PROPERTY_ACCOUNT_ID,
-  ReplyToCommentRequest.JSON_PROPERTY_COMMENT_ID,
-  ReplyToCommentRequest.JSON_PROPERTY_TEXT
+  UpdateSavedReplyParams.JSON_PROPERTY_TEXT,
+  UpdateSavedReplyParams.JSON_PROPERTY_TITLE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
-public class ReplyToCommentRequest {
-  public static final String JSON_PROPERTY_ACCOUNT_ID = "account_id";
-  @javax.annotation.Nullable
-  private String accountId;
-
-  public static final String JSON_PROPERTY_COMMENT_ID = "comment_id";
-  @javax.annotation.Nullable
-  private String commentId;
-
+public class UpdateSavedReplyParams {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nullable
   private String text;
 
-  public ReplyToCommentRequest() { 
-  }
-
-  public ReplyToCommentRequest accountId(@javax.annotation.Nullable String accountId) {
-    this.accountId = accountId;
-    return this;
-  }
-
-  /**
-   * Get accountId
-   * @return accountId
-   */
+  public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getAccountId() {
-    return accountId;
+  private String title;
+
+  public UpdateSavedReplyParams() { 
   }
 
-
-  @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAccountId(@javax.annotation.Nullable String accountId) {
-    this.accountId = accountId;
-  }
-
-
-  public ReplyToCommentRequest commentId(@javax.annotation.Nullable String commentId) {
-    this.commentId = commentId;
-    return this;
-  }
-
-  /**
-   * Get commentId
-   * @return commentId
-   */
-  @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_COMMENT_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getCommentId() {
-    return commentId;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_COMMENT_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setCommentId(@javax.annotation.Nullable String commentId) {
-    this.commentId = commentId;
-  }
-
-
-  public ReplyToCommentRequest text(@javax.annotation.Nullable String text) {
+  public UpdateSavedReplyParams text(@javax.annotation.Nullable String text) {
     this.text = text;
     return this;
   }
 
   /**
-   * Get text
+   * New text, 1 to 4096 characters. Line breaks are kept.
    * @return text
    */
   @javax.annotation.Nullable
@@ -126,8 +73,32 @@ public class ReplyToCommentRequest {
   }
 
 
+  public UpdateSavedReplyParams title(@javax.annotation.Nullable String title) {
+    this.title = title;
+    return this;
+  }
+
   /**
-   * Return true if this replyToComment_request object is equal to o.
+   * New title, 1 to 100 characters.
+   * @return title
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TITLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTitle() {
+    return title;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TITLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTitle(@javax.annotation.Nullable String title) {
+    this.title = title;
+  }
+
+
+  /**
+   * Return true if this UpdateSavedReplyParams object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -137,24 +108,22 @@ public class ReplyToCommentRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ReplyToCommentRequest replyToCommentRequest = (ReplyToCommentRequest) o;
-    return Objects.equals(this.accountId, replyToCommentRequest.accountId) &&
-        Objects.equals(this.commentId, replyToCommentRequest.commentId) &&
-        Objects.equals(this.text, replyToCommentRequest.text);
+    UpdateSavedReplyParams updateSavedReplyParams = (UpdateSavedReplyParams) o;
+    return Objects.equals(this.text, updateSavedReplyParams.text) &&
+        Objects.equals(this.title, updateSavedReplyParams.title);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, commentId, text);
+    return Objects.hash(text, title);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ReplyToCommentRequest {\n");
-    sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
-    sb.append("    commentId: ").append(toIndentedString(commentId)).append("\n");
+    sb.append("class UpdateSavedReplyParams {\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -199,19 +168,14 @@ public class ReplyToCommentRequest {
 
     StringJoiner joiner = new StringJoiner("&");
 
-    // add `account_id` to the URL query string
-    if (getAccountId() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%saccount_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAccountId()))));
-    }
-
-    // add `comment_id` to the URL query string
-    if (getCommentId() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%scomment_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCommentId()))));
-    }
-
     // add `text` to the URL query string
     if (getText() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%stext%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getText()))));
+    }
+
+    // add `title` to the URL query string
+    if (getTitle() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stitle%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTitle()))));
     }
 
     return joiner.toString();

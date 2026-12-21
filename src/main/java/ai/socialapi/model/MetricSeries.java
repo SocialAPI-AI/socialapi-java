@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -206,7 +206,7 @@ public class MetricSeries {
   }
 
   /**
-   * Source is reported (the platform&#39;s own figure for that day), sampled (the total as it stood that day), owned (counted by SocialAPI), or mixed when the sum combines more than one.
+   * Source is reported (the platform&#39;s own figure for that day), sampled (the total as it stood that day), owned (counted by SocialAPI.ai), or mixed when the sum combines more than one.
    * @return source
    */
   @javax.annotation.Nonnull

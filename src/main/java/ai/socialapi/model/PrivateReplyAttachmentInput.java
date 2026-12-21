@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -86,7 +86,7 @@ public class PrivateReplyAttachmentInput {
   }
 
   /**
-   * SourceType selects how Source is interpreted:   - \&quot;url\&quot;: Source is a publicly reachable media URL the platform fetches directly.   - \&quot;media_id\&quot;: Source is a file id in your SocialAPI media library     (GET /v1/media).   - \&quot;platform_attachment_id\&quot;: Source is an id of media already uploaded to the     target platform (for example a Meta attachment_id).
+   * SourceType selects how Source is interpreted:   - \&quot;url\&quot;: Source is a publicly reachable media URL the platform fetches directly.   - \&quot;media_id\&quot;: Source is a file id in your SocialAPI.ai media library     (GET /v1/media).   - \&quot;platform_attachment_id\&quot;: Source is an id of media already uploaded to the     target platform (for example a Meta attachment_id).
    * @return sourceType
    */
   @javax.annotation.Nonnull

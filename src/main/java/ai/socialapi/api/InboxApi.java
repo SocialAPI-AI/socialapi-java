@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -20,17 +20,21 @@ import ai.socialapi.Pair;
 
 import ai.socialapi.model.ConversationResponse;
 import ai.socialapi.model.ConversationsListResponse;
+import ai.socialapi.model.CreateSavedReplyParams;
 import ai.socialapi.model.ErrorResponse;
 import java.io.File;
 import ai.socialapi.model.InboxSyncRequest;
 import ai.socialapi.model.InboxSyncResponse;
 import ai.socialapi.model.MessagesListResponse;
 import ai.socialapi.model.ReactToMessageRequest;
+import ai.socialapi.model.SavedReply;
+import ai.socialapi.model.SavedReplyListResponse;
 import ai.socialapi.model.SendMessageRequest;
 import ai.socialapi.model.SendMessageResponse;
 import ai.socialapi.model.SenderActionRequest;
 import ai.socialapi.model.SuccessResponse;
 import ai.socialapi.model.UpdateConversationRequest;
+import ai.socialapi.model.UpdateSavedReplyParams;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -179,7 +183,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param apiRequest {@link APIAddMessageReactionRequest}
    * @return SuccessResponse
    * @throws ApiException if fails to make API call
@@ -190,7 +194,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param apiRequest {@link APIAddMessageReactionRequest}
    * @param headers Optional headers to include in the request
    * @return SuccessResponse
@@ -208,7 +212,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param apiRequest {@link APIAddMessageReactionRequest}
    * @return ApiResponse&lt;SuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -219,7 +223,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param apiRequest {@link APIAddMessageReactionRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;SuccessResponse&gt;
@@ -234,7 +238,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param conversationId Conversation ID (required)
    * @param messageId Platform message ID to react to (required)
    * @param reactToMessageRequest Account and emoji (required)
@@ -247,7 +251,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param conversationId Conversation ID (required)
    * @param messageId Platform message ID to react to (required)
    * @param reactToMessageRequest Account and emoji (required)
@@ -262,7 +266,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param conversationId Conversation ID (required)
    * @param messageId Platform message ID to react to (required)
    * @param reactToMessageRequest Account and emoji (required)
@@ -275,7 +279,7 @@ public class InboxApi {
 
   /**
    * React to a message
-   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+   * Adds or replaces the account&#39;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&#39;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
    * @param conversationId Conversation ID (required)
    * @param messageId Platform message ID to react to (required)
    * @param reactToMessageRequest Account and emoji (required)
@@ -422,6 +426,387 @@ public class InboxApi {
       }
       public APIAddMessageReactionRequest build() {
         return new APIAddMessageReactionRequest(this);
+      }
+    }
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param apiRequest {@link APICreateSavedReplyRequest}
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply createSavedReply(APICreateSavedReplyRequest apiRequest) throws ApiException {
+    return createSavedReply(apiRequest, null);
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param apiRequest {@link APICreateSavedReplyRequest}
+   * @param headers Optional headers to include in the request
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply createSavedReply(APICreateSavedReplyRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    CreateSavedReplyParams createSavedReplyParams = apiRequest.createSavedReplyParams();
+    return createSavedReply(createSavedReplyParams, headers);
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param apiRequest {@link APICreateSavedReplyRequest}
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> createSavedReplyWithHttpInfo(APICreateSavedReplyRequest apiRequest) throws ApiException {
+    return createSavedReplyWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param apiRequest {@link APICreateSavedReplyRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> createSavedReplyWithHttpInfo(APICreateSavedReplyRequest apiRequest, Map<String, String> headers) throws ApiException {
+    CreateSavedReplyParams createSavedReplyParams = apiRequest.createSavedReplyParams();
+    return createSavedReplyWithHttpInfo(createSavedReplyParams, headers);
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param createSavedReplyParams Title and text (required)
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply createSavedReply(@javax.annotation.Nonnull CreateSavedReplyParams createSavedReplyParams) throws ApiException {
+    return createSavedReply(createSavedReplyParams, null);
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param createSavedReplyParams Title and text (required)
+   * @param headers Optional headers to include in the request
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply createSavedReply(@javax.annotation.Nonnull CreateSavedReplyParams createSavedReplyParams, Map<String, String> headers) throws ApiException {
+    ApiResponse<SavedReply> localVarResponse = createSavedReplyWithHttpInfo(createSavedReplyParams, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param createSavedReplyParams Title and text (required)
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> createSavedReplyWithHttpInfo(@javax.annotation.Nonnull CreateSavedReplyParams createSavedReplyParams) throws ApiException {
+    return createSavedReplyWithHttpInfo(createSavedReplyParams, null);
+  }
+
+  /**
+   * Create a saved reply
+   * Creates a saved reply from a title and a text. You can keep up to 500. Free: no interaction credit is used.
+   * @param createSavedReplyParams Title and text (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> createSavedReplyWithHttpInfo(@javax.annotation.Nonnull CreateSavedReplyParams createSavedReplyParams, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createSavedReplyRequestBuilder(createSavedReplyParams, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("createSavedReply", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<SavedReply>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        SavedReply responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<SavedReply>() {});
+        
+
+        return new ApiResponse<SavedReply>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder createSavedReplyRequestBuilder(@javax.annotation.Nonnull CreateSavedReplyParams createSavedReplyParams, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'createSavedReplyParams' is set
+    if (createSavedReplyParams == null) {
+      throw new ApiException(400, "Missing the required parameter 'createSavedReplyParams' when calling createSavedReply");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/inbox/saved-replies";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(createSavedReplyParams);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APICreateSavedReplyRequest {
+    @javax.annotation.Nonnull
+    private CreateSavedReplyParams createSavedReplyParams; // Title and text (required)
+
+    private APICreateSavedReplyRequest(Builder builder) {
+      this.createSavedReplyParams = builder.createSavedReplyParams;
+    }
+    @javax.annotation.Nonnull
+    public CreateSavedReplyParams createSavedReplyParams() {
+      return createSavedReplyParams;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private CreateSavedReplyParams createSavedReplyParams;
+
+      public Builder createSavedReplyParams(@javax.annotation.Nonnull CreateSavedReplyParams createSavedReplyParams) {
+        this.createSavedReplyParams = createSavedReplyParams;
+        return this;
+      }
+      public APICreateSavedReplyRequest build() {
+        return new APICreateSavedReplyRequest(this);
+      }
+    }
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param apiRequest {@link APIDeleteSavedReplyRequest}
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSavedReply(APIDeleteSavedReplyRequest apiRequest) throws ApiException {
+    deleteSavedReply(apiRequest, null);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param apiRequest {@link APIDeleteSavedReplyRequest}
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSavedReply(APIDeleteSavedReplyRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String savedReplyId = apiRequest.savedReplyId();
+    deleteSavedReply(savedReplyId, headers);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param apiRequest {@link APIDeleteSavedReplyRequest}
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteSavedReplyWithHttpInfo(APIDeleteSavedReplyRequest apiRequest) throws ApiException {
+    return deleteSavedReplyWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param apiRequest {@link APIDeleteSavedReplyRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteSavedReplyWithHttpInfo(APIDeleteSavedReplyRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String savedReplyId = apiRequest.savedReplyId();
+    return deleteSavedReplyWithHttpInfo(savedReplyId, headers);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSavedReply(@javax.annotation.Nonnull String savedReplyId) throws ApiException {
+    deleteSavedReply(savedReplyId, null);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSavedReply(@javax.annotation.Nonnull String savedReplyId, Map<String, String> headers) throws ApiException {
+    deleteSavedReplyWithHttpInfo(savedReplyId, headers);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteSavedReplyWithHttpInfo(@javax.annotation.Nonnull String savedReplyId) throws ApiException {
+    return deleteSavedReplyWithHttpInfo(savedReplyId, null);
+  }
+
+  /**
+   * Delete a saved reply
+   * Deletes a saved reply. Messages you already sent with its text are not affected. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> deleteSavedReplyWithHttpInfo(@javax.annotation.Nonnull String savedReplyId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = deleteSavedReplyRequestBuilder(savedReplyId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("deleteSavedReply", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder deleteSavedReplyRequestBuilder(@javax.annotation.Nonnull String savedReplyId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'savedReplyId' is set
+    if (savedReplyId == null) {
+      throw new ApiException(400, "Missing the required parameter 'savedReplyId' when calling deleteSavedReply");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/inbox/saved-replies/{saved_reply_id}"
+        .replace("{saved_reply_id}", ApiClient.urlEncode(savedReplyId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIDeleteSavedReplyRequest {
+    @javax.annotation.Nonnull
+    private String savedReplyId; // Saved reply ID (required)
+
+    private APIDeleteSavedReplyRequest(Builder builder) {
+      this.savedReplyId = builder.savedReplyId;
+    }
+    @javax.annotation.Nonnull
+    public String savedReplyId() {
+      return savedReplyId;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String savedReplyId;
+
+      public Builder savedReplyId(@javax.annotation.Nonnull String savedReplyId) {
+        this.savedReplyId = savedReplyId;
+        return this;
+      }
+      public APIDeleteSavedReplyRequest build() {
+        return new APIDeleteSavedReplyRequest(this);
       }
     }
   }
@@ -1632,6 +2017,115 @@ public class InboxApi {
   }
 
   /**
+   * List saved replies
+   * Lists your saved replies, sorted by title. A saved reply is a titled text you keep to answer faster. Every API key and every team member sees the same list. To send one, pass its text to the send message or comment reply endpoint. Free: no interaction credit is used.
+   * @return SavedReplyListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReplyListResponse listSavedReplies() throws ApiException {
+    return listSavedReplies(null);
+  }
+
+  /**
+   * List saved replies
+   * Lists your saved replies, sorted by title. A saved reply is a titled text you keep to answer faster. Every API key and every team member sees the same list. To send one, pass its text to the send message or comment reply endpoint. Free: no interaction credit is used.
+   * @param headers Optional headers to include in the request
+   * @return SavedReplyListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReplyListResponse listSavedReplies(Map<String, String> headers) throws ApiException {
+    ApiResponse<SavedReplyListResponse> localVarResponse = listSavedRepliesWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * List saved replies
+   * Lists your saved replies, sorted by title. A saved reply is a titled text you keep to answer faster. Every API key and every team member sees the same list. To send one, pass its text to the send message or comment reply endpoint. Free: no interaction credit is used.
+   * @return ApiResponse&lt;SavedReplyListResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReplyListResponse> listSavedRepliesWithHttpInfo() throws ApiException {
+    return listSavedRepliesWithHttpInfo(null);
+  }
+
+  /**
+   * List saved replies
+   * Lists your saved replies, sorted by title. A saved reply is a titled text you keep to answer faster. Every API key and every team member sees the same list. To send one, pass its text to the send message or comment reply endpoint. Free: no interaction credit is used.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SavedReplyListResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReplyListResponse> listSavedRepliesWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listSavedRepliesRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("listSavedReplies", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<SavedReplyListResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        SavedReplyListResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<SavedReplyListResponse>() {});
+        
+
+        return new ApiResponse<SavedReplyListResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder listSavedRepliesRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/inbox/saved-replies";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
    * Mark conversation as read
    * Resets the unread count on a conversation to zero.
    * @param apiRequest {@link APIMarkConversationReadRequest}
@@ -2312,7 +2806,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param apiRequest {@link APISendSenderActionRequest}
    * @return SuccessResponse
    * @throws ApiException if fails to make API call
@@ -2323,7 +2817,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param apiRequest {@link APISendSenderActionRequest}
    * @param headers Optional headers to include in the request
    * @return SuccessResponse
@@ -2339,7 +2833,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param apiRequest {@link APISendSenderActionRequest}
    * @return ApiResponse&lt;SuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -2350,7 +2844,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param apiRequest {@link APISendSenderActionRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;SuccessResponse&gt;
@@ -2364,7 +2858,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param conversationId Conversation ID (required)
    * @param senderActionRequest Account and action (required)
    * @return SuccessResponse
@@ -2376,7 +2870,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param conversationId Conversation ID (required)
    * @param senderActionRequest Account and action (required)
    * @param headers Optional headers to include in the request
@@ -2390,7 +2884,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param conversationId Conversation ID (required)
    * @param senderActionRequest Account and action (required)
    * @return ApiResponse&lt;SuccessResponse&gt;
@@ -2402,7 +2896,7 @@ public class InboxApi {
 
   /**
    * Show typing or mark seen
-   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+   * Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&#39;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
    * @param conversationId Conversation ID (required)
    * @param senderActionRequest Account and action (required)
    * @param headers Optional headers to include in the request
@@ -2737,6 +3231,210 @@ public class InboxApi {
   }
 
   /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param apiRequest {@link APIUnsendMessageRequest}
+   * @throws ApiException if fails to make API call
+   */
+  public void unsendMessage(APIUnsendMessageRequest apiRequest) throws ApiException {
+    unsendMessage(apiRequest, null);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param apiRequest {@link APIUnsendMessageRequest}
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void unsendMessage(APIUnsendMessageRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String conversationId = apiRequest.conversationId();
+    @javax.annotation.Nonnull
+    String messageId = apiRequest.messageId();
+    unsendMessage(conversationId, messageId, headers);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param apiRequest {@link APIUnsendMessageRequest}
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> unsendMessageWithHttpInfo(APIUnsendMessageRequest apiRequest) throws ApiException {
+    return unsendMessageWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param apiRequest {@link APIUnsendMessageRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> unsendMessageWithHttpInfo(APIUnsendMessageRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String conversationId = apiRequest.conversationId();
+    String messageId = apiRequest.messageId();
+    return unsendMessageWithHttpInfo(conversationId, messageId, headers);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param conversationId Conversation ID (required)
+   * @param messageId The message&#39;s platform_id (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void unsendMessage(@javax.annotation.Nonnull String conversationId, @javax.annotation.Nonnull String messageId) throws ApiException {
+    unsendMessage(conversationId, messageId, null);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param conversationId Conversation ID (required)
+   * @param messageId The message&#39;s platform_id (required)
+   * @param headers Optional headers to include in the request
+   * @throws ApiException if fails to make API call
+   */
+  public void unsendMessage(@javax.annotation.Nonnull String conversationId, @javax.annotation.Nonnull String messageId, Map<String, String> headers) throws ApiException {
+    unsendMessageWithHttpInfo(conversationId, messageId, headers);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param conversationId Conversation ID (required)
+   * @param messageId The message&#39;s platform_id (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> unsendMessageWithHttpInfo(@javax.annotation.Nonnull String conversationId, @javax.annotation.Nonnull String messageId) throws ApiException {
+    return unsendMessageWithHttpInfo(conversationId, messageId, null);
+  }
+
+  /**
+   * Unsend a message
+   * Deletes a message you sent, for you and for the other participant. Free: no interaction credit is used.  Available when the conversation&#39;s capabilities.unsend is true, within capabilities.unsend_window_seconds of sending. Telegram allows 48 hours.
+   * @param conversationId Conversation ID (required)
+   * @param messageId The message&#39;s platform_id (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Void> unsendMessageWithHttpInfo(@javax.annotation.Nonnull String conversationId, @javax.annotation.Nonnull String messageId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = unsendMessageRequestBuilder(conversationId, messageId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("unsendMessage", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            null
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder unsendMessageRequestBuilder(@javax.annotation.Nonnull String conversationId, @javax.annotation.Nonnull String messageId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'conversationId' is set
+    if (conversationId == null) {
+      throw new ApiException(400, "Missing the required parameter 'conversationId' when calling unsendMessage");
+    }
+    // verify the required parameter 'messageId' is set
+    if (messageId == null) {
+      throw new ApiException(400, "Missing the required parameter 'messageId' when calling unsendMessage");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/inbox/conversations/{conversation_id}/messages/{message_id}"
+        .replace("{conversation_id}", ApiClient.urlEncode(conversationId.toString()))
+        .replace("{message_id}", ApiClient.urlEncode(messageId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIUnsendMessageRequest {
+    @javax.annotation.Nonnull
+    private String conversationId; // Conversation ID (required)
+    @javax.annotation.Nonnull
+    private String messageId; // The message&#39;s platform_id (required)
+
+    private APIUnsendMessageRequest(Builder builder) {
+      this.conversationId = builder.conversationId;
+      this.messageId = builder.messageId;
+    }
+    @javax.annotation.Nonnull
+    public String conversationId() {
+      return conversationId;
+    }
+    @javax.annotation.Nonnull
+    public String messageId() {
+      return messageId;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String conversationId;
+      private String messageId;
+
+      public Builder conversationId(@javax.annotation.Nonnull String conversationId) {
+        this.conversationId = conversationId;
+        return this;
+      }
+      public Builder messageId(@javax.annotation.Nonnull String messageId) {
+        this.messageId = messageId;
+        return this;
+      }
+      public APIUnsendMessageRequest build() {
+        return new APIUnsendMessageRequest(this);
+      }
+    }
+  }
+
+  /**
    * Update conversation status
    * Sets the status of a conversation to active or archived.
    * @param apiRequest {@link APIUpdateConversationRequest}
@@ -2957,6 +3655,231 @@ public class InboxApi {
       }
       public APIUpdateConversationRequest build() {
         return new APIUpdateConversationRequest(this);
+      }
+    }
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param apiRequest {@link APIUpdateSavedReplyRequest}
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply updateSavedReply(APIUpdateSavedReplyRequest apiRequest) throws ApiException {
+    return updateSavedReply(apiRequest, null);
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param apiRequest {@link APIUpdateSavedReplyRequest}
+   * @param headers Optional headers to include in the request
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply updateSavedReply(APIUpdateSavedReplyRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String savedReplyId = apiRequest.savedReplyId();
+    @javax.annotation.Nonnull
+    UpdateSavedReplyParams updateSavedReplyParams = apiRequest.updateSavedReplyParams();
+    return updateSavedReply(savedReplyId, updateSavedReplyParams, headers);
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param apiRequest {@link APIUpdateSavedReplyRequest}
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> updateSavedReplyWithHttpInfo(APIUpdateSavedReplyRequest apiRequest) throws ApiException {
+    return updateSavedReplyWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param apiRequest {@link APIUpdateSavedReplyRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> updateSavedReplyWithHttpInfo(APIUpdateSavedReplyRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String savedReplyId = apiRequest.savedReplyId();
+    UpdateSavedReplyParams updateSavedReplyParams = apiRequest.updateSavedReplyParams();
+    return updateSavedReplyWithHttpInfo(savedReplyId, updateSavedReplyParams, headers);
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @param updateSavedReplyParams Fields to change (required)
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply updateSavedReply(@javax.annotation.Nonnull String savedReplyId, @javax.annotation.Nonnull UpdateSavedReplyParams updateSavedReplyParams) throws ApiException {
+    return updateSavedReply(savedReplyId, updateSavedReplyParams, null);
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @param updateSavedReplyParams Fields to change (required)
+   * @param headers Optional headers to include in the request
+   * @return SavedReply
+   * @throws ApiException if fails to make API call
+   */
+  public SavedReply updateSavedReply(@javax.annotation.Nonnull String savedReplyId, @javax.annotation.Nonnull UpdateSavedReplyParams updateSavedReplyParams, Map<String, String> headers) throws ApiException {
+    ApiResponse<SavedReply> localVarResponse = updateSavedReplyWithHttpInfo(savedReplyId, updateSavedReplyParams, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @param updateSavedReplyParams Fields to change (required)
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> updateSavedReplyWithHttpInfo(@javax.annotation.Nonnull String savedReplyId, @javax.annotation.Nonnull UpdateSavedReplyParams updateSavedReplyParams) throws ApiException {
+    return updateSavedReplyWithHttpInfo(savedReplyId, updateSavedReplyParams, null);
+  }
+
+  /**
+   * Update a saved reply
+   * Updates the fields you send and keeps the rest. Free: no interaction credit is used.
+   * @param savedReplyId Saved reply ID (required)
+   * @param updateSavedReplyParams Fields to change (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SavedReply&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SavedReply> updateSavedReplyWithHttpInfo(@javax.annotation.Nonnull String savedReplyId, @javax.annotation.Nonnull UpdateSavedReplyParams updateSavedReplyParams, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateSavedReplyRequestBuilder(savedReplyId, updateSavedReplyParams, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateSavedReply", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<SavedReply>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        SavedReply responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<SavedReply>() {});
+        
+
+        return new ApiResponse<SavedReply>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateSavedReplyRequestBuilder(@javax.annotation.Nonnull String savedReplyId, @javax.annotation.Nonnull UpdateSavedReplyParams updateSavedReplyParams, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'savedReplyId' is set
+    if (savedReplyId == null) {
+      throw new ApiException(400, "Missing the required parameter 'savedReplyId' when calling updateSavedReply");
+    }
+    // verify the required parameter 'updateSavedReplyParams' is set
+    if (updateSavedReplyParams == null) {
+      throw new ApiException(400, "Missing the required parameter 'updateSavedReplyParams' when calling updateSavedReply");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/inbox/saved-replies/{saved_reply_id}"
+        .replace("{saved_reply_id}", ApiClient.urlEncode(savedReplyId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(updateSavedReplyParams);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIUpdateSavedReplyRequest {
+    @javax.annotation.Nonnull
+    private String savedReplyId; // Saved reply ID (required)
+    @javax.annotation.Nonnull
+    private UpdateSavedReplyParams updateSavedReplyParams; // Fields to change (required)
+
+    private APIUpdateSavedReplyRequest(Builder builder) {
+      this.savedReplyId = builder.savedReplyId;
+      this.updateSavedReplyParams = builder.updateSavedReplyParams;
+    }
+    @javax.annotation.Nonnull
+    public String savedReplyId() {
+      return savedReplyId;
+    }
+    @javax.annotation.Nonnull
+    public UpdateSavedReplyParams updateSavedReplyParams() {
+      return updateSavedReplyParams;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String savedReplyId;
+      private UpdateSavedReplyParams updateSavedReplyParams;
+
+      public Builder savedReplyId(@javax.annotation.Nonnull String savedReplyId) {
+        this.savedReplyId = savedReplyId;
+        return this;
+      }
+      public Builder updateSavedReplyParams(@javax.annotation.Nonnull UpdateSavedReplyParams updateSavedReplyParams) {
+        this.updateSavedReplyParams = updateSavedReplyParams;
+        return this;
+      }
+      public APIUpdateSavedReplyRequest build() {
+        return new APIUpdateSavedReplyRequest(this);
       }
     }
   }

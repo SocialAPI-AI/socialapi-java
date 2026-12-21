@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -454,7 +454,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param apiRequest {@link APIBoostPostRequest}
    * @return AdBoostResult
    * @throws ApiException if fails to make API call
@@ -465,7 +465,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param apiRequest {@link APIBoostPostRequest}
    * @param headers Optional headers to include in the request
    * @return AdBoostResult
@@ -481,7 +481,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param apiRequest {@link APIBoostPostRequest}
    * @return ApiResponse&lt;AdBoostResult&gt;
    * @throws ApiException if fails to make API call
@@ -492,7 +492,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param apiRequest {@link APIBoostPostRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AdBoostResult&gt;
@@ -506,7 +506,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param accountId Connected ad account ID (required)
    * @param adBoostRequest Boost (required)
    * @return AdBoostResult
@@ -518,7 +518,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param accountId Connected ad account ID (required)
    * @param adBoostRequest Boost (required)
    * @param headers Optional headers to include in the request
@@ -532,7 +532,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param accountId Connected ad account ID (required)
    * @param adBoostRequest Boost (required)
    * @return ApiResponse&lt;AdBoostResult&gt;
@@ -544,7 +544,7 @@ public class AdsApi {
 
   /**
    * Boost post
-   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+   * Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
    * @param accountId Connected ad account ID (required)
    * @param adBoostRequest Boost (required)
    * @param headers Optional headers to include in the request

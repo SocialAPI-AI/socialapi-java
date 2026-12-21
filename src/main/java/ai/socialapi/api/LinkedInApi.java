@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -420,7 +420,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param apiRequest {@link APIGetLinkedinInsightsRequest}
    * @return LinkedInInsightsResponse
    * @throws ApiException if fails to make API call
@@ -431,7 +431,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param apiRequest {@link APIGetLinkedinInsightsRequest}
    * @param headers Optional headers to include in the request
    * @return LinkedInInsightsResponse
@@ -445,7 +445,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param apiRequest {@link APIGetLinkedinInsightsRequest}
    * @return ApiResponse&lt;LinkedInInsightsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -456,7 +456,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param apiRequest {@link APIGetLinkedinInsightsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;LinkedInInsightsResponse&gt;
@@ -469,7 +469,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param accountId Connected account ID (required)
    * @return LinkedInInsightsResponse
    * @throws ApiException if fails to make API call
@@ -480,7 +480,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param accountId Connected account ID (required)
    * @param headers Optional headers to include in the request
    * @return LinkedInInsightsResponse
@@ -493,7 +493,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param accountId Connected account ID (required)
    * @return ApiResponse&lt;LinkedInInsightsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -504,7 +504,7 @@ public class LinkedInApi {
 
   /**
    * Get LinkedIn insights
-   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
+   * Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, &#x60;posts&#x60; covers the Page&#39;s recent posts. For a personal profile, &#x60;posts&#x60; covers the 5 most recent posts published to it through SocialAPI.ai, and &#x60;clicks&#x60; and &#x60;engagement_rate&#x60; are always 0. &#x60;kind&#x60; is &#x60;organization&#x60; for a Page and &#x60;member&#x60; for a profile.
    * @param accountId Connected account ID (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;LinkedInInsightsResponse&gt;

@@ -116,6 +116,7 @@ src/main/java/ai/socialapi/model/AssignLocationRequest.java
 src/main/java/ai/socialapi/model/AssignLocationResponse.java
 src/main/java/ai/socialapi/model/AssignPageRequest.java
 src/main/java/ai/socialapi/model/AssignPageResponse.java
+src/main/java/ai/socialapi/model/AttachmentCapability.java
 src/main/java/ai/socialapi/model/Author.java
 src/main/java/ai/socialapi/model/Automation.java
 src/main/java/ai/socialapi/model/AutomationListResponse.java
@@ -127,6 +128,9 @@ src/main/java/ai/socialapi/model/BrandResponse.java
 src/main/java/ai/socialapi/model/BrandsListResponse.java
 src/main/java/ai/socialapi/model/CarouselConstraints.java
 src/main/java/ai/socialapi/model/Collaborator.java
+src/main/java/ai/socialapi/model/CommentAttachmentInput.java
+src/main/java/ai/socialapi/model/CommentAttachmentSourceType.java
+src/main/java/ai/socialapi/model/CommentAttachmentType.java
 src/main/java/ai/socialapi/model/CommentCapabilities.java
 src/main/java/ai/socialapi/model/CommentWithCapabilities.java
 src/main/java/ai/socialapi/model/CommentedPostsListResponse.java
@@ -137,6 +141,7 @@ src/main/java/ai/socialapi/model/ConnectOAuthResponse.java
 src/main/java/ai/socialapi/model/ConnectRequest.java
 src/main/java/ai/socialapi/model/ConnectionType.java
 src/main/java/ai/socialapi/model/Content.java
+src/main/java/ai/socialapi/model/ConversationCapabilities.java
 src/main/java/ai/socialapi/model/ConversationResponse.java
 src/main/java/ai/socialapi/model/ConversationStatus.java
 src/main/java/ai/socialapi/model/ConversationsListResponse.java
@@ -150,10 +155,12 @@ src/main/java/ai/socialapi/model/CreateKeyRequest.java
 src/main/java/ai/socialapi/model/CreateKeyResponse.java
 src/main/java/ai/socialapi/model/CreatePostRequest.java
 src/main/java/ai/socialapi/model/CreateQueueParams.java
+src/main/java/ai/socialapi/model/CreateSavedReplyParams.java
 src/main/java/ai/socialapi/model/CreateWebhookRequest.java
 src/main/java/ai/socialapi/model/CreateWebhookResponse.java
 src/main/java/ai/socialapi/model/CreatorInfoResponse.java
 src/main/java/ai/socialapi/model/DMAttachmentInput.java
+src/main/java/ai/socialapi/model/DMTextFormat.java
 src/main/java/ai/socialapi/model/DailyInsight.java
 src/main/java/ai/socialapi/model/DeletePostResponse.java
 src/main/java/ai/socialapi/model/DeleteQueueResponse.java
@@ -276,6 +283,7 @@ src/main/java/ai/socialapi/model/KeyScopesResponse.java
 src/main/java/ai/socialapi/model/KeysListResponse.java
 src/main/java/ai/socialapi/model/KeywordFilter.java
 src/main/java/ai/socialapi/model/KeywordMatch.java
+src/main/java/ai/socialapi/model/LastMessageAttachment.java
 src/main/java/ai/socialapi/model/LinkedInInsightsResponse.java
 src/main/java/ai/socialapi/model/LinkedInLoginProfile.java
 src/main/java/ai/socialapi/model/LinkedInLoginProfilesResponse.java
@@ -294,12 +302,15 @@ src/main/java/ai/socialapi/model/MediaSourceType.java
 src/main/java/ai/socialapi/model/MediaUploadInfoResponse.java
 src/main/java/ai/socialapi/model/MediaUploadResponse.java
 src/main/java/ai/socialapi/model/MentionsListResponse.java
+src/main/java/ai/socialapi/model/MessageAttachment.java
+src/main/java/ai/socialapi/model/MessageAttachmentType.java
 src/main/java/ai/socialapi/model/MessageButton.java
 src/main/java/ai/socialapi/model/MessageButtonType.java
 src/main/java/ai/socialapi/model/MessageCard.java
 src/main/java/ai/socialapi/model/MessageListItem.java
 src/main/java/ai/socialapi/model/MessageListSection.java
 src/main/java/ai/socialapi/model/MessageQuickReply.java
+src/main/java/ai/socialapi/model/MessageReaction.java
 src/main/java/ai/socialapi/model/MessageRef.java
 src/main/java/ai/socialapi/model/MessageReply.java
 src/main/java/ai/socialapi/model/MessagesListResponse.java
@@ -368,8 +379,9 @@ src/main/java/ai/socialapi/model/QueueListResponse.java
 src/main/java/ai/socialapi/model/QueuePreviewResponse.java
 src/main/java/ai/socialapi/model/QueuedTime.java
 src/main/java/ai/socialapi/model/ReactToMessageRequest.java
+src/main/java/ai/socialapi/model/ReactionActor.java
+src/main/java/ai/socialapi/model/ReplyCommentRequest.java
 src/main/java/ai/socialapi/model/ReplyReviewRequest.java
-src/main/java/ai/socialapi/model/ReplyToCommentRequest.java
 src/main/java/ai/socialapi/model/ReplyToCommentSuccessResponse.java
 src/main/java/ai/socialapi/model/ReplyToMentionRequest.java
 src/main/java/ai/socialapi/model/ReplyToReviewResponse.java
@@ -381,9 +393,12 @@ src/main/java/ai/socialapi/model/ReviewMedia.java
 src/main/java/ai/socialapi/model/ReviewReplyDetail.java
 src/main/java/ai/socialapi/model/ReviewSummaryResponse.java
 src/main/java/ai/socialapi/model/ReviewsListResponse.java
+src/main/java/ai/socialapi/model/SavedReply.java
+src/main/java/ai/socialapi/model/SavedReplyListResponse.java
 src/main/java/ai/socialapi/model/SchedulingConstraints.java
 src/main/java/ai/socialapi/model/SegmentRequest.java
 src/main/java/ai/socialapi/model/SelectProfileRequest.java
+src/main/java/ai/socialapi/model/SendAttachmentType.java
 src/main/java/ai/socialapi/model/SendMessageRequest.java
 src/main/java/ai/socialapi/model/SendMessageResponse.java
 src/main/java/ai/socialapi/model/SenderAction.java
@@ -433,6 +448,7 @@ src/main/java/ai/socialapi/model/UpdatePostRequest.java
 src/main/java/ai/socialapi/model/UpdatePostResponse.java
 src/main/java/ai/socialapi/model/UpdateQueueParams.java
 src/main/java/ai/socialapi/model/UpdateQueueResponse.java
+src/main/java/ai/socialapi/model/UpdateSavedReplyParams.java
 src/main/java/ai/socialapi/model/UpdateWebhookRequest.java
 src/main/java/ai/socialapi/model/UpdateYouTubeVideoRequest.java
 src/main/java/ai/socialapi/model/UsageResponse.java

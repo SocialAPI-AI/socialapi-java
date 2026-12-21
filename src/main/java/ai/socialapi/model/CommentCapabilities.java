@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -37,7 +37,8 @@ import ai.socialapi.ApiClient;
   CommentCapabilities.JSON_PROPERTY_CAN_HIDE,
   CommentCapabilities.JSON_PROPERTY_CAN_LIKE,
   CommentCapabilities.JSON_PROPERTY_CAN_PRIVATE_REPLY,
-  CommentCapabilities.JSON_PROPERTY_CAN_REPLY
+  CommentCapabilities.JSON_PROPERTY_CAN_REPLY,
+  CommentCapabilities.JSON_PROPERTY_CAN_REPLY_WITH_MEDIA
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CommentCapabilities {
@@ -60,6 +61,10 @@ public class CommentCapabilities {
   public static final String JSON_PROPERTY_CAN_REPLY = "can_reply";
   @javax.annotation.Nonnull
   private Boolean canReply;
+
+  public static final String JSON_PROPERTY_CAN_REPLY_WITH_MEDIA = "can_reply_with_media";
+  @javax.annotation.Nonnull
+  private Boolean canReplyWithMedia;
 
   public CommentCapabilities() { 
   }
@@ -184,6 +189,30 @@ public class CommentCapabilities {
   }
 
 
+  public CommentCapabilities canReplyWithMedia(@javax.annotation.Nonnull Boolean canReplyWithMedia) {
+    this.canReplyWithMedia = canReplyWithMedia;
+    return this;
+  }
+
+  /**
+   * CanReplyWithMedia is true when a reply to this comment can carry an image.
+   * @return canReplyWithMedia
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_CAN_REPLY_WITH_MEDIA, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public Boolean getCanReplyWithMedia() {
+    return canReplyWithMedia;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CAN_REPLY_WITH_MEDIA, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setCanReplyWithMedia(@javax.annotation.Nonnull Boolean canReplyWithMedia) {
+    this.canReplyWithMedia = canReplyWithMedia;
+  }
+
+
   /**
    * Return true if this CommentCapabilities object is equal to o.
    */
@@ -200,12 +229,13 @@ public class CommentCapabilities {
         Objects.equals(this.canHide, commentCapabilities.canHide) &&
         Objects.equals(this.canLike, commentCapabilities.canLike) &&
         Objects.equals(this.canPrivateReply, commentCapabilities.canPrivateReply) &&
-        Objects.equals(this.canReply, commentCapabilities.canReply);
+        Objects.equals(this.canReply, commentCapabilities.canReply) &&
+        Objects.equals(this.canReplyWithMedia, commentCapabilities.canReplyWithMedia);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(canDelete, canHide, canLike, canPrivateReply, canReply);
+    return Objects.hash(canDelete, canHide, canLike, canPrivateReply, canReply, canReplyWithMedia);
   }
 
   @Override
@@ -217,6 +247,7 @@ public class CommentCapabilities {
     sb.append("    canLike: ").append(toIndentedString(canLike)).append("\n");
     sb.append("    canPrivateReply: ").append(toIndentedString(canPrivateReply)).append("\n");
     sb.append("    canReply: ").append(toIndentedString(canReply)).append("\n");
+    sb.append("    canReplyWithMedia: ").append(toIndentedString(canReplyWithMedia)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -284,6 +315,11 @@ public class CommentCapabilities {
     // add `can_reply` to the URL query string
     if (getCanReply() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scan_reply%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCanReply()))));
+    }
+
+    // add `can_reply_with_media` to the URL query string
+    if (getCanReplyWithMedia() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%scan_reply_with_media%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCanReplyWithMedia()))));
     }
 
     return joiner.toString();

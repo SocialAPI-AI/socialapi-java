@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.socialapi.model.DMAttachmentInput;
+import ai.socialapi.model.DMTextFormat;
 import ai.socialapi.model.MessageButton;
 import ai.socialapi.model.MessageCard;
 import ai.socialapi.model.MessageListSection;
@@ -50,7 +51,8 @@ import ai.socialapi.ApiClient;
   SendMessageRequest.JSON_PROPERTY_MESSAGE_TAG,
   SendMessageRequest.JSON_PROPERTY_QUICK_REPLIES,
   SendMessageRequest.JSON_PROPERTY_REPLY_TO_MESSAGE_ID,
-  SendMessageRequest.JSON_PROPERTY_TEXT
+  SendMessageRequest.JSON_PROPERTY_TEXT,
+  SendMessageRequest.JSON_PROPERTY_TEXT_FORMAT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class SendMessageRequest {
@@ -97,6 +99,10 @@ public class SendMessageRequest {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nullable
   private String text;
+
+  public static final String JSON_PROPERTY_TEXT_FORMAT = "text_format";
+  @javax.annotation.Nullable
+  private DMTextFormat textFormat;
 
   public SendMessageRequest() { 
   }
@@ -363,7 +369,7 @@ public class SendMessageRequest {
   }
 
   /**
-   * ReplyToMessageID makes the first sent bubble a reply to a specific prior message (Meta reply_to.mid). Instagram/Facebook only.
+   * ReplyToMessageID makes the first sent message a reply to an earlier one. Set it to that message&#39;s platform_id. Available when the conversation&#39;s capabilities.reply_to is true.
    * @return replyToMessageId
    */
   @javax.annotation.Nullable
@@ -405,6 +411,30 @@ public class SendMessageRequest {
   }
 
 
+  public SendMessageRequest textFormat(@javax.annotation.Nullable DMTextFormat textFormat) {
+    this.textFormat = textFormat;
+    return this;
+  }
+
+  /**
+   * TextFormat is plain by default: the text and captions are sent exactly as written. With markers, *bold*, _italic_, ~strike~ and &#x60;&#x60;&#x60;mono&#x60;&#x60;&#x60; at word boundaries are shown as formatted text. Use a format listed in the conversation&#39;s capabilities.text_formats.
+   * @return textFormat
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TEXT_FORMAT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public DMTextFormat getTextFormat() {
+    return textFormat;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TEXT_FORMAT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTextFormat(@javax.annotation.Nullable DMTextFormat textFormat) {
+    this.textFormat = textFormat;
+  }
+
+
   /**
    * Return true if this SendMessageRequest object is equal to o.
    */
@@ -427,12 +457,13 @@ public class SendMessageRequest {
         Objects.equals(this.messageTag, sendMessageRequest.messageTag) &&
         Objects.equals(this.quickReplies, sendMessageRequest.quickReplies) &&
         Objects.equals(this.replyToMessageId, sendMessageRequest.replyToMessageId) &&
-        Objects.equals(this.text, sendMessageRequest.text);
+        Objects.equals(this.text, sendMessageRequest.text) &&
+        Objects.equals(this.textFormat, sendMessageRequest.textFormat);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, attachmentUrl, attachments, buttons, cards, listButton, listSections, messageTag, quickReplies, replyToMessageId, text);
+    return Objects.hash(accountId, attachmentUrl, attachments, buttons, cards, listButton, listSections, messageTag, quickReplies, replyToMessageId, text, textFormat);
   }
 
   @Override
@@ -450,6 +481,7 @@ public class SendMessageRequest {
     sb.append("    quickReplies: ").append(toIndentedString(quickReplies)).append("\n");
     sb.append("    replyToMessageId: ").append(toIndentedString(replyToMessageId)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append("    textFormat: ").append(toIndentedString(textFormat)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -572,6 +604,11 @@ public class SendMessageRequest {
     // add `text` to the URL query string
     if (getText() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%stext%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getText()))));
+    }
+
+    // add `text_format` to the URL query string
+    if (getTextFormat() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stext_format%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTextFormat()))));
     }
 
     return joiner.toString();

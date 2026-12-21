@@ -1,5 +1,5 @@
 /*
- * SocialAPI.AI
+ * SocialAPI.ai
  * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
@@ -579,7 +579,7 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
    * @param apiRequest {@link APIGetBatchPostMetricsRequest}
    * @return PostsMetricsResponse
    * @throws ApiException if fails to make API call
@@ -590,7 +590,7 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
    * @param apiRequest {@link APIGetBatchPostMetricsRequest}
    * @param headers Optional headers to include in the request
    * @return PostsMetricsResponse
@@ -604,7 +604,7 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
    * @param apiRequest {@link APIGetBatchPostMetricsRequest}
    * @return ApiResponse&lt;PostsMetricsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -615,7 +615,7 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
    * @param apiRequest {@link APIGetBatchPostMetricsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PostsMetricsResponse&gt;
@@ -628,8 +628,8 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
-   * @param postIds Comma-separated post IDs (SocialAPI or platform), at most 20 (required)
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * @param postIds Comma-separated post IDs (SocialAPI.ai or platform), at most 20 (required)
    * @return PostsMetricsResponse
    * @throws ApiException if fails to make API call
    */
@@ -639,8 +639,8 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
-   * @param postIds Comma-separated post IDs (SocialAPI or platform), at most 20 (required)
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * @param postIds Comma-separated post IDs (SocialAPI.ai or platform), at most 20 (required)
    * @param headers Optional headers to include in the request
    * @return PostsMetricsResponse
    * @throws ApiException if fails to make API call
@@ -652,8 +652,8 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
-   * @param postIds Comma-separated post IDs (SocialAPI or platform), at most 20 (required)
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * @param postIds Comma-separated post IDs (SocialAPI.ai or platform), at most 20 (required)
    * @return ApiResponse&lt;PostsMetricsResponse&gt;
    * @throws ApiException if fails to make API call
    */
@@ -663,8 +663,8 @@ public class PostsApi {
 
   /**
    * Get metrics for several posts
-   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
-   * @param postIds Comma-separated post IDs (SocialAPI or platform), at most 20 (required)
+   * Fetches engagement metrics for up to 20 published posts in one call. Each ID can be a SocialAPI.ai post ID or a platform post ID. Duplicate IDs are returned once. Each item has the same targets as GET /v1/posts/{post_id}/metrics. A post that cannot be read (not found, or a platform post ID that matches several posts) gets an &#x60;error&#x60; on its item instead of failing the request.
+   * @param postIds Comma-separated post IDs (SocialAPI.ai or platform), at most 20 (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PostsMetricsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -761,7 +761,7 @@ public class PostsApi {
 
   public static final class APIGetBatchPostMetricsRequest {
     @javax.annotation.Nonnull
-    private String postIds; // Comma-separated post IDs (SocialAPI or platform), at most 20 (required)
+    private String postIds; // Comma-separated post IDs (SocialAPI.ai or platform), at most 20 (required)
 
     private APIGetBatchPostMetricsRequest(Builder builder) {
       this.postIds = builder.postIds;
@@ -789,7 +789,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @return PlatformConstraintsResponse
    * @throws ApiException if fails to make API call
@@ -800,7 +800,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @param headers Optional headers to include in the request
    * @return PlatformConstraintsResponse
@@ -814,7 +814,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -825,7 +825,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param apiRequest {@link APIGetPlatformConstraintsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
@@ -838,7 +838,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @return PlatformConstraintsResponse
    * @throws ApiException if fails to make API call
@@ -849,7 +849,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @param headers Optional headers to include in the request
    * @return PlatformConstraintsResponse
@@ -862,7 +862,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
    * @throws ApiException if fails to make API call
@@ -873,7 +873,7 @@ public class PostsApi {
 
   /**
    * Get platform constraints
-   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
+   * Returns media and text constraints for all supported platforms. Cacheable. &#x60;video_cover&#x60; says whether a video post on the platform takes, through SocialAPI.ai, a cover image (&#x60;cover_url&#x60;) and a cover frame (&#x60;video_cover_timestamp_ms&#x60;). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
    * @param platform Filter to a single platform (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PlatformConstraintsResponse&gt;
@@ -995,7 +995,7 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
    * @param apiRequest {@link APIGetPostRequest}
    * @return PostResponse
    * @throws ApiException if fails to make API call
@@ -1006,7 +1006,7 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
    * @param apiRequest {@link APIGetPostRequest}
    * @param headers Optional headers to include in the request
    * @return PostResponse
@@ -1020,7 +1020,7 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
    * @param apiRequest {@link APIGetPostRequest}
    * @return ApiResponse&lt;PostResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1031,7 +1031,7 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
    * @param apiRequest {@link APIGetPostRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PostResponse&gt;
@@ -1044,8 +1044,8 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @return PostResponse
    * @throws ApiException if fails to make API call
    */
@@ -1055,8 +1055,8 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @param headers Optional headers to include in the request
    * @return PostResponse
    * @throws ApiException if fails to make API call
@@ -1068,8 +1068,8 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @return ApiResponse&lt;PostResponse&gt;
    * @throws ApiException if fails to make API call
    */
@@ -1079,8 +1079,8 @@ public class PostsApi {
 
   /**
    * Get a single post
-   * Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&#39;s native ID for a published target).
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&#39;s native ID for a published target).
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PostResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1163,7 +1163,7 @@ public class PostsApi {
 
   public static final class APIGetPostRequest {
     @javax.annotation.Nonnull
-    private String postId; // SocialAPI post ID (UUID) or platform post ID (required)
+    private String postId; // SocialAPI.ai post ID (UUID) or platform post ID (required)
 
     private APIGetPostRequest(Builder builder) {
       this.postId = builder.postId;
@@ -1191,7 +1191,7 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
    * @param apiRequest {@link APIGetPostMetricsRequest}
    * @return MetricsResponseWrapper
    * @throws ApiException if fails to make API call
@@ -1202,7 +1202,7 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
    * @param apiRequest {@link APIGetPostMetricsRequest}
    * @param headers Optional headers to include in the request
    * @return MetricsResponseWrapper
@@ -1216,7 +1216,7 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
    * @param apiRequest {@link APIGetPostMetricsRequest}
    * @return ApiResponse&lt;MetricsResponseWrapper&gt;
    * @throws ApiException if fails to make API call
@@ -1227,7 +1227,7 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
    * @param apiRequest {@link APIGetPostMetricsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;MetricsResponseWrapper&gt;
@@ -1240,8 +1240,8 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @return MetricsResponseWrapper
    * @throws ApiException if fails to make API call
    */
@@ -1251,8 +1251,8 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @param headers Optional headers to include in the request
    * @return MetricsResponseWrapper
    * @throws ApiException if fails to make API call
@@ -1264,8 +1264,8 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @return ApiResponse&lt;MetricsResponseWrapper&gt;
    * @throws ApiException if fails to make API call
    */
@@ -1275,8 +1275,8 @@ public class PostsApi {
 
   /**
    * Get post metrics
-   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
-   * @param postId SocialAPI post ID (UUID) or platform post ID (required)
+   * Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID. Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+   * @param postId SocialAPI.ai post ID (UUID) or platform post ID (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;MetricsResponseWrapper&gt;
    * @throws ApiException if fails to make API call
@@ -1359,7 +1359,7 @@ public class PostsApi {
 
   public static final class APIGetPostMetricsRequest {
     @javax.annotation.Nonnull
-    private String postId; // SocialAPI post ID (UUID) or platform post ID (required)
+    private String postId; // SocialAPI.ai post ID (UUID) or platform post ID (required)
 
     private APIGetPostMetricsRequest(Builder builder) {
       this.postId = builder.postId;
