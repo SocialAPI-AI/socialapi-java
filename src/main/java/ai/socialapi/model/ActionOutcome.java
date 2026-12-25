@@ -20,6 +20,7 @@ import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
 import ai.socialapi.model.ActionOutcomeStatus;
+import ai.socialapi.model.ActionSkipReason;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -36,6 +37,7 @@ import ai.socialapi.ApiClient;
 @JsonPropertyOrder({
   ActionOutcome.JSON_PROPERTY_ACTION,
   ActionOutcome.JSON_PROPERTY_ERROR_CODE,
+  ActionOutcome.JSON_PROPERTY_SKIP_REASON,
   ActionOutcome.JSON_PROPERTY_STATUS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
@@ -47,6 +49,10 @@ public class ActionOutcome {
   public static final String JSON_PROPERTY_ERROR_CODE = "error_code";
   @javax.annotation.Nullable
   private String errorCode;
+
+  public static final String JSON_PROPERTY_SKIP_REASON = "skip_reason";
+  @javax.annotation.Nullable
+  private ActionSkipReason skipReason;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
@@ -85,7 +91,7 @@ public class ActionOutcome {
   }
 
   /**
-   * The error code the same API call would have returned
+   * Only with failed. The error code the same API call would have returned
    * @return errorCode
    */
   @javax.annotation.Nullable
@@ -103,13 +109,37 @@ public class ActionOutcome {
   }
 
 
+  public ActionOutcome skipReason(@javax.annotation.Nullable ActionSkipReason skipReason) {
+    this.skipReason = skipReason;
+    return this;
+  }
+
+  /**
+   * Only with skipped. rate_limit: many comments arrived in a short time and there was no room for this public reply. repeated_text: every text of the public reply was used too often in a short time, so add more texts. already_replied: another automation already replied to this comment in public. account_held: the platform had stopped sending from the account. expired: a private reply or DM could not be sent in the time it may wait. automation_changed: the automation was paused, or the step or action removed, while it waited
+   * @return skipReason
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SKIP_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ActionSkipReason getSkipReason() {
+    return skipReason;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SKIP_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSkipReason(@javax.annotation.Nullable ActionSkipReason skipReason) {
+    this.skipReason = skipReason;
+  }
+
+
   public ActionOutcome status(@javax.annotation.Nonnull ActionOutcomeStatus status) {
     this.status = status;
     return this;
   }
 
   /**
-   * Get status
+   * sent: carried out. failed: refused with an error, see error_code. waiting: will be sent later, then changes to sent, failed or skipped. A public reply waits up to 15 minutes, a private reply up to 24 hours, a DM up to 23. skipped: will not be sent, because of a limit or a change to the automation, see skip_reason
    * @return status
    */
   @javax.annotation.Nonnull
@@ -141,12 +171,13 @@ public class ActionOutcome {
     ActionOutcome actionOutcome = (ActionOutcome) o;
     return Objects.equals(this.action, actionOutcome.action) &&
         Objects.equals(this.errorCode, actionOutcome.errorCode) &&
+        Objects.equals(this.skipReason, actionOutcome.skipReason) &&
         Objects.equals(this.status, actionOutcome.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, errorCode, status);
+    return Objects.hash(action, errorCode, skipReason, status);
   }
 
   @Override
@@ -155,6 +186,7 @@ public class ActionOutcome {
     sb.append("class ActionOutcome {\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
+    sb.append("    skipReason: ").append(toIndentedString(skipReason)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -208,6 +240,11 @@ public class ActionOutcome {
     // add `error_code` to the URL query string
     if (getErrorCode() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%serror_code%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getErrorCode()))));
+    }
+
+    // add `skip_reason` to the URL query string
+    if (getSkipReason() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sskip_reason%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSkipReason()))));
     }
 
     // add `status` to the URL query string

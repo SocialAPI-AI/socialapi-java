@@ -173,7 +173,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param apiRequest {@link APICreateAutomationRequest}
    * @return Automation
    * @throws ApiException if fails to make API call
@@ -184,7 +184,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param apiRequest {@link APICreateAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return Automation
@@ -198,7 +198,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param apiRequest {@link APICreateAutomationRequest}
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
@@ -209,7 +209,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param apiRequest {@link APICreateAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
@@ -222,7 +222,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param createAutomationParams Automation definition (required)
    * @return Automation
    * @throws ApiException if fails to make API call
@@ -233,7 +233,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param createAutomationParams Automation definition (required)
    * @param headers Optional headers to include in the request
    * @return Automation
@@ -246,7 +246,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param createAutomationParams Automation definition (required)
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
@@ -257,7 +257,7 @@ public class AutomationsApi {
 
   /**
    * Create an Automation
-   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+   * Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&#39;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&#39;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
    * @param createAutomationParams Automation definition (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
@@ -374,7 +374,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param apiRequest {@link APIDeleteAutomationRequest}
    * @return SuccessResponse
    * @throws ApiException if fails to make API call
@@ -385,7 +385,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param apiRequest {@link APIDeleteAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return SuccessResponse
@@ -399,7 +399,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param apiRequest {@link APIDeleteAutomationRequest}
    * @return ApiResponse&lt;SuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -410,7 +410,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param apiRequest {@link APIDeleteAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;SuccessResponse&gt;
@@ -423,7 +423,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param automationId Automation ID (required)
    * @return SuccessResponse
    * @throws ApiException if fails to make API call
@@ -434,7 +434,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param automationId Automation ID (required)
    * @param headers Optional headers to include in the request
    * @return SuccessResponse
@@ -447,7 +447,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param automationId Automation ID (required)
    * @return ApiResponse&lt;SuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -458,7 +458,7 @@ public class AutomationsApi {
 
   /**
    * Delete an Automation
-   * Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+   * Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
    * @param automationId Automation ID (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;SuccessResponse&gt;
@@ -570,7 +570,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param apiRequest {@link APIGetAutomationRequest}
    * @return Automation
    * @throws ApiException if fails to make API call
@@ -581,7 +581,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param apiRequest {@link APIGetAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return Automation
@@ -595,7 +595,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param apiRequest {@link APIGetAutomationRequest}
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
@@ -606,7 +606,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param apiRequest {@link APIGetAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
@@ -619,7 +619,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param automationId Automation ID (required)
    * @return Automation
    * @throws ApiException if fails to make API call
@@ -630,7 +630,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param automationId Automation ID (required)
    * @param headers Optional headers to include in the request
    * @return Automation
@@ -643,7 +643,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param automationId Automation ID (required)
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
@@ -654,7 +654,7 @@ public class AutomationsApi {
 
   /**
    * Get an Automation
-   * Returns one Automation with its fired, sent and failed counts.
+   * Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
    * @param automationId Automation ID (required)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
@@ -766,7 +766,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param apiRequest {@link APIListAutomationFiringsRequest}
    * @return FiringListResponse
    * @throws ApiException if fails to make API call
@@ -777,7 +777,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param apiRequest {@link APIListAutomationFiringsRequest}
    * @param headers Optional headers to include in the request
    * @return FiringListResponse
@@ -795,7 +795,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param apiRequest {@link APIListAutomationFiringsRequest}
    * @return ApiResponse&lt;FiringListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -806,7 +806,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param apiRequest {@link APIListAutomationFiringsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;FiringListResponse&gt;
@@ -821,7 +821,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param automationId Automation ID (required)
    * @param cursor next_cursor from the previous page (optional)
    * @param limit Page size, 1 to 100, default 20 (optional)
@@ -834,7 +834,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param automationId Automation ID (required)
    * @param cursor next_cursor from the previous page (optional)
    * @param limit Page size, 1 to 100, default 20 (optional)
@@ -849,7 +849,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param automationId Automation ID (required)
    * @param cursor next_cursor from the previous page (optional)
    * @param limit Page size, 1 to 100, default 20 (optional)
@@ -862,7 +862,7 @@ public class AutomationsApi {
 
   /**
    * List an Automation&#39;s runs
-   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+   * Lists the Automation&#39;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
    * @param automationId Automation ID (required)
    * @param cursor next_cursor from the previous page (optional)
    * @param limit Page size, 1 to 100, default 20 (optional)
@@ -1017,7 +1017,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param apiRequest {@link APIListAutomationsRequest}
    * @return AutomationListResponse
    * @throws ApiException if fails to make API call
@@ -1028,7 +1028,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param apiRequest {@link APIListAutomationsRequest}
    * @param headers Optional headers to include in the request
    * @return AutomationListResponse
@@ -1042,7 +1042,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param apiRequest {@link APIListAutomationsRequest}
    * @return ApiResponse&lt;AutomationListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1053,7 +1053,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param apiRequest {@link APIListAutomationsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AutomationListResponse&gt;
@@ -1066,7 +1066,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param accountId Connected account ID (optional)
    * @return AutomationListResponse
    * @throws ApiException if fails to make API call
@@ -1077,7 +1077,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param accountId Connected account ID (optional)
    * @param headers Optional headers to include in the request
    * @return AutomationListResponse
@@ -1090,7 +1090,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param accountId Connected account ID (optional)
    * @return ApiResponse&lt;AutomationListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1101,7 +1101,7 @@ public class AutomationsApi {
 
   /**
    * List Automations
-   * Lists your Automations, newest first. Filter to one account with account_id.
+   * Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
    * @param accountId Connected account ID (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AutomationListResponse&gt;
@@ -1223,7 +1223,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param apiRequest {@link APIUpdateAutomationRequest}
    * @return Automation
    * @throws ApiException if fails to make API call
@@ -1234,7 +1234,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param apiRequest {@link APIUpdateAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return Automation
@@ -1250,7 +1250,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param apiRequest {@link APIUpdateAutomationRequest}
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
@@ -1261,7 +1261,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param apiRequest {@link APIUpdateAutomationRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
@@ -1275,7 +1275,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param automationId Automation ID (required)
    * @param updateAutomationParams Fields to change (required)
    * @return Automation
@@ -1287,7 +1287,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param automationId Automation ID (required)
    * @param updateAutomationParams Fields to change (required)
    * @param headers Optional headers to include in the request
@@ -1301,7 +1301,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param automationId Automation ID (required)
    * @param updateAutomationParams Fields to change (required)
    * @return ApiResponse&lt;Automation&gt;
@@ -1313,7 +1313,7 @@ public class AutomationsApi {
 
   /**
    * Update an Automation
-   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
+   * Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&#39;s own scope.
    * @param automationId Automation ID (required)
    * @param updateAutomationParams Fields to change (required)
    * @param headers Optional headers to include in the request

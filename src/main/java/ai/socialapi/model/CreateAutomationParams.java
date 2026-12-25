@@ -157,7 +157,7 @@ public class CreateAutomationParams {
   }
 
   /**
-   * Reach each person at most once. A run in which every action failed does not count. Defaults to false
+   * Reach each person at most once. A run in which nothing was sent and nothing is waiting does not count. Defaults to false
    * @return oncePerPerson
    */
   @javax.annotation.Nullable

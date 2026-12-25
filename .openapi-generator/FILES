@@ -48,6 +48,7 @@ src/main/java/ai/socialapi/model/AccountsListResponse.java
 src/main/java/ai/socialapi/model/Action.java
 src/main/java/ai/socialapi/model/ActionOutcome.java
 src/main/java/ai/socialapi/model/ActionOutcomeStatus.java
+src/main/java/ai/socialapi/model/ActionSkipReason.java
 src/main/java/ai/socialapi/model/ActionType.java
 src/main/java/ai/socialapi/model/Ad.java
 src/main/java/ai/socialapi/model/AdAccount.java
@@ -120,6 +121,9 @@ src/main/java/ai/socialapi/model/AttachmentCapability.java
 src/main/java/ai/socialapi/model/Author.java
 src/main/java/ai/socialapi/model/Automation.java
 src/main/java/ai/socialapi/model/AutomationListResponse.java
+src/main/java/ai/socialapi/model/AutomationSending.java
+src/main/java/ai/socialapi/model/AutomationSendingReason.java
+src/main/java/ai/socialapi/model/AutomationSendingStatus.java
 src/main/java/ai/socialapi/model/AutomationStatus.java
 src/main/java/ai/socialapi/model/AutomationTrigger.java
 src/main/java/ai/socialapi/model/BestTimesResponseWrapper.java

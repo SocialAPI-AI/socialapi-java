@@ -19,6 +19,7 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.socialapi.model.AutomationSending;
 import ai.socialapi.model.AutomationStatus;
 import ai.socialapi.model.AutomationTrigger;
 import ai.socialapi.model.Step;
@@ -47,11 +48,14 @@ import ai.socialapi.ApiClient;
   Automation.JSON_PROPERTY_NAME,
   Automation.JSON_PROPERTY_ONCE_PER_PERSON,
   Automation.JSON_PROPERTY_POST_IDS,
+  Automation.JSON_PROPERTY_SENDING,
   Automation.JSON_PROPERTY_SENT_COUNT,
+  Automation.JSON_PROPERTY_SKIPPED_COUNT,
   Automation.JSON_PROPERTY_STATUS,
   Automation.JSON_PROPERTY_STEPS,
   Automation.JSON_PROPERTY_TRIGGER,
-  Automation.JSON_PROPERTY_UPDATED_AT
+  Automation.JSON_PROPERTY_UPDATED_AT,
+  Automation.JSON_PROPERTY_WAITING_COUNT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Automation {
@@ -87,9 +91,17 @@ public class Automation {
   @javax.annotation.Nullable
   private List<String> postIds;
 
+  public static final String JSON_PROPERTY_SENDING = "sending";
+  @javax.annotation.Nonnull
+  private AutomationSending sending;
+
   public static final String JSON_PROPERTY_SENT_COUNT = "sent_count";
   @javax.annotation.Nonnull
   private Long sentCount;
+
+  public static final String JSON_PROPERTY_SKIPPED_COUNT = "skipped_count";
+  @javax.annotation.Nonnull
+  private Long skippedCount;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
@@ -106,6 +118,10 @@ public class Automation {
   public static final String JSON_PROPERTY_UPDATED_AT = "updated_at";
   @javax.annotation.Nonnull
   private OffsetDateTime updatedAt;
+
+  public static final String JSON_PROPERTY_WAITING_COUNT = "waiting_count";
+  @javax.annotation.Nonnull
+  private Long waitingCount;
 
   public Automation() { 
   }
@@ -260,7 +276,7 @@ public class Automation {
   }
 
   /**
-   * Reach each person at most once. A run in which every action failed does not count
+   * Reach each person at most once. A run in which nothing was sent and nothing is waiting does not count
    * @return oncePerPerson
    */
   @javax.annotation.Nonnull
@@ -310,6 +326,30 @@ public class Automation {
   }
 
 
+  public Automation sending(@javax.annotation.Nonnull AutomationSending sending) {
+    this.sending = sending;
+    return this;
+  }
+
+  /**
+   * Whether the account can send at its normal pace right now
+   * @return sending
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_SENDING, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public AutomationSending getSending() {
+    return sending;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SENDING, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSending(@javax.annotation.Nonnull AutomationSending sending) {
+    this.sending = sending;
+  }
+
+
   public Automation sentCount(@javax.annotation.Nonnull Long sentCount) {
     this.sentCount = sentCount;
     return this;
@@ -331,6 +371,30 @@ public class Automation {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setSentCount(@javax.annotation.Nonnull Long sentCount) {
     this.sentCount = sentCount;
+  }
+
+
+  public Automation skippedCount(@javax.annotation.Nonnull Long skippedCount) {
+    this.skippedCount = skippedCount;
+    return this;
+  }
+
+  /**
+   * Actions not sent because of a limit or a change to the automation
+   * @return skippedCount
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_SKIPPED_COUNT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public Long getSkippedCount() {
+    return skippedCount;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SKIPPED_COUNT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSkippedCount(@javax.annotation.Nonnull Long skippedCount) {
+    this.skippedCount = skippedCount;
   }
 
 
@@ -438,6 +502,30 @@ public class Automation {
   }
 
 
+  public Automation waitingCount(@javax.annotation.Nonnull Long waitingCount) {
+    this.waitingCount = waitingCount;
+    return this;
+  }
+
+  /**
+   * Actions waiting right now. Each will be sent, fail or be skipped later
+   * @return waitingCount
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_WAITING_COUNT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public Long getWaitingCount() {
+    return waitingCount;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_WAITING_COUNT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setWaitingCount(@javax.annotation.Nonnull Long waitingCount) {
+    this.waitingCount = waitingCount;
+  }
+
+
   /**
    * Return true if this Automation object is equal to o.
    */
@@ -458,16 +546,19 @@ public class Automation {
         Objects.equals(this.name, automation.name) &&
         Objects.equals(this.oncePerPerson, automation.oncePerPerson) &&
         Objects.equals(this.postIds, automation.postIds) &&
+        Objects.equals(this.sending, automation.sending) &&
         Objects.equals(this.sentCount, automation.sentCount) &&
+        Objects.equals(this.skippedCount, automation.skippedCount) &&
         Objects.equals(this.status, automation.status) &&
         Objects.equals(this.steps, automation.steps) &&
         Objects.equals(this.trigger, automation.trigger) &&
-        Objects.equals(this.updatedAt, automation.updatedAt);
+        Objects.equals(this.updatedAt, automation.updatedAt) &&
+        Objects.equals(this.waitingCount, automation.waitingCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, createdAt, failedCount, firedCount, id, name, oncePerPerson, postIds, sentCount, status, steps, trigger, updatedAt);
+    return Objects.hash(accountId, createdAt, failedCount, firedCount, id, name, oncePerPerson, postIds, sending, sentCount, skippedCount, status, steps, trigger, updatedAt, waitingCount);
   }
 
   @Override
@@ -482,11 +573,14 @@ public class Automation {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    oncePerPerson: ").append(toIndentedString(oncePerPerson)).append("\n");
     sb.append("    postIds: ").append(toIndentedString(postIds)).append("\n");
+    sb.append("    sending: ").append(toIndentedString(sending)).append("\n");
     sb.append("    sentCount: ").append(toIndentedString(sentCount)).append("\n");
+    sb.append("    skippedCount: ").append(toIndentedString(skippedCount)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    steps: ").append(toIndentedString(steps)).append("\n");
     sb.append("    trigger: ").append(toIndentedString(trigger)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    waitingCount: ").append(toIndentedString(waitingCount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -575,9 +669,19 @@ public class Automation {
       }
     }
 
+    // add `sending` to the URL query string
+    if (getSending() != null) {
+      joiner.add(getSending().toUrlQueryString(prefix + "sending" + suffix));
+    }
+
     // add `sent_count` to the URL query string
     if (getSentCount() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%ssent_count%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSentCount()))));
+    }
+
+    // add `skipped_count` to the URL query string
+    if (getSkippedCount() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sskipped_count%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSkippedCount()))));
     }
 
     // add `status` to the URL query string
@@ -603,6 +707,11 @@ public class Automation {
     // add `updated_at` to the URL query string
     if (getUpdatedAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%supdated_at%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getUpdatedAt()))));
+    }
+
+    // add `waiting_count` to the URL query string
+    if (getWaitingCount() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%swaiting_count%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWaitingCount()))));
     }
 
     return joiner.toString();
