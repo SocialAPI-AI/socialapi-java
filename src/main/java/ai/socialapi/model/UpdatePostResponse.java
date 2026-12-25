@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -22,6 +22,7 @@ import java.util.HashMap;
 import ai.socialapi.model.MediaInput;
 import ai.socialapi.model.PostStatus;
 import ai.socialapi.model.PostTargetResponse;
+import ai.socialapi.model.SegmentResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -49,6 +50,7 @@ import ai.socialapi.ApiClient;
   UpdatePostResponse.JSON_PROPERTY_QUEUE_ID,
   UpdatePostResponse.JSON_PROPERTY_RETRY_COUNT,
   UpdatePostResponse.JSON_PROPERTY_SCHEDULED_AT,
+  UpdatePostResponse.JSON_PROPERTY_SEGMENTS,
   UpdatePostResponse.JSON_PROPERTY_STATUS,
   UpdatePostResponse.JSON_PROPERTY_TARGETS,
   UpdatePostResponse.JSON_PROPERTY_TEXT,
@@ -97,6 +99,10 @@ public class UpdatePostResponse {
   public static final String JSON_PROPERTY_SCHEDULED_AT = "scheduled_at";
   @javax.annotation.Nullable
   private OffsetDateTime scheduledAt;
+
+  public static final String JSON_PROPERTY_SEGMENTS = "segments";
+  @javax.annotation.Nullable
+  private List<SegmentResponse> segments;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
@@ -275,7 +281,7 @@ public class UpdatePostResponse {
   }
 
   /**
-   * Accounts whose live post kept its published text because the platform does not allow editing it, for example Instagram captions or Facebook Reels. Absent when every live target was edited.
+   * Accounts whose live post kept its published text because the platform does not allow editing it, for example Instagram captions, Facebook Reels, or an X post published more than 30 minutes ago. Absent when every live target was edited.
    * @return notUpdatedAccountIds
    */
   @javax.annotation.Nullable
@@ -386,6 +392,38 @@ public class UpdatePostResponse {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setScheduledAt(@javax.annotation.Nullable OffsetDateTime scheduledAt) {
     this.scheduledAt = scheduledAt;
+  }
+
+
+  public UpdatePostResponse segments(@javax.annotation.Nullable List<SegmentResponse> segments) {
+    this.segments = segments;
+    return this;
+  }
+
+  public UpdatePostResponse addSegmentsItem(SegmentResponse segmentsItem) {
+    if (this.segments == null) {
+      this.segments = new ArrayList<>();
+    }
+    this.segments.add(segmentsItem);
+    return this;
+  }
+
+  /**
+   * The posts that follow this one in its thread, in order. Absent when the post has no thread. Send the list back in segments to keep the thread as it is.
+   * @return segments
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SEGMENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SegmentResponse> getSegments() {
+    return segments;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SEGMENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSegments(@javax.annotation.Nullable List<SegmentResponse> segments) {
+    this.segments = segments;
   }
 
 
@@ -563,6 +601,7 @@ public class UpdatePostResponse {
         Objects.equals(this.queueId, updatePostResponse.queueId) &&
         Objects.equals(this.retryCount, updatePostResponse.retryCount) &&
         Objects.equals(this.scheduledAt, updatePostResponse.scheduledAt) &&
+        Objects.equals(this.segments, updatePostResponse.segments) &&
         Objects.equals(this.status, updatePostResponse.status) &&
         Objects.equals(this.targets, updatePostResponse.targets) &&
         Objects.equals(this.text, updatePostResponse.text) &&
@@ -573,7 +612,7 @@ public class UpdatePostResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, hidden, id, media, mediaIds, notUpdatedAccountIds, publishedAt, queueId, retryCount, scheduledAt, status, targets, text, title, updatedAt, visibility);
+    return Objects.hash(createdAt, hidden, id, media, mediaIds, notUpdatedAccountIds, publishedAt, queueId, retryCount, scheduledAt, segments, status, targets, text, title, updatedAt, visibility);
   }
 
   @Override
@@ -590,6 +629,7 @@ public class UpdatePostResponse {
     sb.append("    queueId: ").append(toIndentedString(queueId)).append("\n");
     sb.append("    retryCount: ").append(toIndentedString(retryCount)).append("\n");
     sb.append("    scheduledAt: ").append(toIndentedString(scheduledAt)).append("\n");
+    sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    targets: ").append(toIndentedString(targets)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
@@ -701,6 +741,16 @@ public class UpdatePostResponse {
     // add `scheduled_at` to the URL query string
     if (getScheduledAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sscheduled_at%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getScheduledAt()))));
+    }
+
+    // add `segments` to the URL query string
+    if (getSegments() != null) {
+      for (int i = 0; i < getSegments().size(); i++) {
+        if (getSegments().get(i) != null) {
+          joiner.add(getSegments().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%ssegments%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `status` to the URL query string

@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -194,7 +194,7 @@ public class ConversationCapabilities {
   }
 
   /**
-   * Get maxTextLength
+   * MaxTextLength is 0 when the platform encrypts the conversation, so it cannot be answered here.
    * @return maxTextLength
    */
   @javax.annotation.Nonnull

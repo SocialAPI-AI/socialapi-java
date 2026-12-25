@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -44,6 +44,7 @@ import ai.socialapi.ApiClient;
   Account.JSON_PROPERTY_BRAND_ID,
   Account.JSON_PROPERTY_CONNECTION_TYPE,
   Account.JSON_PROPERTY_EFFECTIVE_PERMISSIONS,
+  Account.JSON_PROPERTY_EXTRA_PERMISSIONS,
   Account.JSON_PROPERTY_ID,
   Account.JSON_PROPERTY_LOGIN_ID,
   Account.JSON_PROPERTY_MANAGER_INVITE,
@@ -55,6 +56,7 @@ import ai.socialapi.ApiClient;
   Account.JSON_PROPERTY_PLATFORM,
   Account.JSON_PROPERTY_POST_SERIES_ENABLED,
   Account.JSON_PROPERTY_PROFILE_PICTURE_URL,
+  Account.JSON_PROPERTY_REALTIME_EVENTS_ENABLED,
   Account.JSON_PROPERTY_RECONNECT_REASON,
   Account.JSON_PROPERTY_STATUS,
   Account.JSON_PROPERTY_USERNAME
@@ -76,6 +78,10 @@ public class Account {
   public static final String JSON_PROPERTY_EFFECTIVE_PERMISSIONS = "effective_permissions";
   @javax.annotation.Nullable
   private List<String> effectivePermissions;
+
+  public static final String JSON_PROPERTY_EXTRA_PERMISSIONS = "extra_permissions";
+  @javax.annotation.Nullable
+  private List<String> extraPermissions;
 
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
@@ -120,6 +126,10 @@ public class Account {
   public static final String JSON_PROPERTY_PROFILE_PICTURE_URL = "profile_picture_url";
   @javax.annotation.Nullable
   private String profilePictureUrl;
+
+  public static final String JSON_PROPERTY_REALTIME_EVENTS_ENABLED = "realtime_events_enabled";
+  @javax.annotation.Nullable
+  private Boolean realtimeEventsEnabled;
 
   public static final String JSON_PROPERTY_RECONNECT_REASON = "reconnect_reason";
   @javax.annotation.Nullable
@@ -237,6 +247,38 @@ public class Account {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setEffectivePermissions(@javax.annotation.Nullable List<String> effectivePermissions) {
     this.effectivePermissions = effectivePermissions;
+  }
+
+
+  public Account extraPermissions(@javax.annotation.Nullable List<String> extraPermissions) {
+    this.extraPermissions = extraPermissions;
+    return this;
+  }
+
+  public Account addExtraPermissionsItem(String extraPermissionsItem) {
+    if (this.extraPermissions == null) {
+      this.extraPermissions = new ArrayList<>();
+    }
+    this.extraPermissions.add(extraPermissionsItem);
+    return this;
+  }
+
+  /**
+   * ExtraPermissions is present on X accounts only: the extra permissions this account holds, out of bookmarks, followers, likes, lists, mutes and spaces. An empty list when it holds none. To add one, connect the account again and name it in extra_permissions.
+   * @return extraPermissions
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getExtraPermissions() {
+    return extraPermissions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setExtraPermissions(@javax.annotation.Nullable List<String> extraPermissions) {
+    this.extraPermissions = extraPermissions;
   }
 
 
@@ -528,6 +570,30 @@ public class Account {
   }
 
 
+  public Account realtimeEventsEnabled(@javax.annotation.Nullable Boolean realtimeEventsEnabled) {
+    this.realtimeEventsEnabled = realtimeEventsEnabled;
+    return this;
+  }
+
+  /**
+   * RealtimeEventsEnabled is present on X accounts only: whether replies, mentions, quotes, reposts and messages reach you as they happen. Off by default. X bills your own X app $0.005 per reply, mention, quote or repost and $0.010 per message received, so turn it on with PATCH /v1/accounts/{account_id} only if you accept that cost.
+   * @return realtimeEventsEnabled
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_REALTIME_EVENTS_ENABLED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getRealtimeEventsEnabled() {
+    return realtimeEventsEnabled;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_REALTIME_EVENTS_ENABLED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRealtimeEventsEnabled(@javax.annotation.Nullable Boolean realtimeEventsEnabled) {
+    this.realtimeEventsEnabled = realtimeEventsEnabled;
+  }
+
+
   public Account reconnectReason(@javax.annotation.Nullable String reconnectReason) {
     this.reconnectReason = reconnectReason;
     return this;
@@ -616,6 +682,7 @@ public class Account {
         Objects.equals(this.brandId, account.brandId) &&
         Objects.equals(this.connectionType, account.connectionType) &&
         Objects.equals(this.effectivePermissions, account.effectivePermissions) &&
+        Objects.equals(this.extraPermissions, account.extraPermissions) &&
         Objects.equals(this.id, account.id) &&
         Objects.equals(this.loginId, account.loginId) &&
         Objects.equals(this.managerInvite, account.managerInvite) &&
@@ -627,6 +694,7 @@ public class Account {
         Objects.equals(this.platform, account.platform) &&
         Objects.equals(this.postSeriesEnabled, account.postSeriesEnabled) &&
         Objects.equals(this.profilePictureUrl, account.profilePictureUrl) &&
+        Objects.equals(this.realtimeEventsEnabled, account.realtimeEventsEnabled) &&
         Objects.equals(this.reconnectReason, account.reconnectReason) &&
         Objects.equals(this.status, account.status) &&
         Objects.equals(this.username, account.username);
@@ -634,7 +702,7 @@ public class Account {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bio, brandId, connectionType, effectivePermissions, id, loginId, managerInvite, metadata, name, pageName, partialPermissions, permissions, platform, postSeriesEnabled, profilePictureUrl, reconnectReason, status, username);
+    return Objects.hash(bio, brandId, connectionType, effectivePermissions, extraPermissions, id, loginId, managerInvite, metadata, name, pageName, partialPermissions, permissions, platform, postSeriesEnabled, profilePictureUrl, realtimeEventsEnabled, reconnectReason, status, username);
   }
 
   @Override
@@ -645,6 +713,7 @@ public class Account {
     sb.append("    brandId: ").append(toIndentedString(brandId)).append("\n");
     sb.append("    connectionType: ").append(toIndentedString(connectionType)).append("\n");
     sb.append("    effectivePermissions: ").append(toIndentedString(effectivePermissions)).append("\n");
+    sb.append("    extraPermissions: ").append(toIndentedString(extraPermissions)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    loginId: ").append(toIndentedString(loginId)).append("\n");
     sb.append("    managerInvite: ").append(toIndentedString(managerInvite)).append("\n");
@@ -656,6 +725,7 @@ public class Account {
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    postSeriesEnabled: ").append(toIndentedString(postSeriesEnabled)).append("\n");
     sb.append("    profilePictureUrl: ").append(toIndentedString(profilePictureUrl)).append("\n");
+    sb.append("    realtimeEventsEnabled: ").append(toIndentedString(realtimeEventsEnabled)).append("\n");
     sb.append("    reconnectReason: ").append(toIndentedString(reconnectReason)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");
@@ -727,6 +797,15 @@ public class Account {
       }
     }
 
+    // add `extra_permissions` to the URL query string
+    if (getExtraPermissions() != null) {
+      for (int i = 0; i < getExtraPermissions().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sextra_permissions%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getExtraPermissions().get(i)))));
+      }
+    }
+
     // add `id` to the URL query string
     if (getId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sid%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
@@ -792,6 +871,11 @@ public class Account {
     // add `profile_picture_url` to the URL query string
     if (getProfilePictureUrl() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sprofile_picture_url%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getProfilePictureUrl()))));
+    }
+
+    // add `realtime_events_enabled` to the URL query string
+    if (getRealtimeEventsEnabled() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%srealtime_events_enabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRealtimeEventsEnabled()))));
     }
 
     // add `reconnect_reason` to the URL query string

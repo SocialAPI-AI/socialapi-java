@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -1604,7 +1604,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param apiRequest {@link APIListCommentsRequest}
    * @return CommentsWithCapsListResponse
    * @throws ApiException if fails to make API call
@@ -1615,7 +1615,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param apiRequest {@link APIListCommentsRequest}
    * @param headers Optional headers to include in the request
    * @return CommentsWithCapsListResponse
@@ -1641,7 +1641,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param apiRequest {@link APIListCommentsRequest}
    * @return ApiResponse&lt;CommentsWithCapsListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1652,7 +1652,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param apiRequest {@link APIListCommentsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;CommentsWithCapsListResponse&gt;
@@ -1671,7 +1671,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param postId Platform post ID (required)
    * @param accountId Connected account ID that owns the post (required)
    * @param limit Results per page (default 25). Some platforms return fewer, and on TikTok the first page can return more (optional)
@@ -1688,7 +1688,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param postId Platform post ID (required)
    * @param accountId Connected account ID that owns the post (required)
    * @param limit Results per page (default 25). Some platforms return fewer, and on TikTok the first page can return more (optional)
@@ -1707,7 +1707,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param postId Platform post ID (required)
    * @param accountId Connected account ID that owns the post (required)
    * @param limit Results per page (default 25). Some platforms return fewer, and on TikTok the first page can return more (optional)
@@ -1724,7 +1724,7 @@ public class InboxCommentsApi {
 
   /**
    * List comments on a post
-   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+   * Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.  On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&#39;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
    * @param postId Platform post ID (required)
    * @param accountId Connected account ID that owns the post (required)
    * @param limit Results per page (default 25). Some platforms return fewer, and on TikTok the first page can return more (optional)
@@ -1943,7 +1943,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @return ReplyToCommentSuccessResponse
    * @throws ApiException if fails to make API call
@@ -1954,7 +1954,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @param headers Optional headers to include in the request
    * @return ReplyToCommentSuccessResponse
@@ -1970,7 +1970,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -1981,7 +1981,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param apiRequest {@link APIReplyToCommentRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
@@ -1995,7 +1995,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param postId Platform post ID (required)
    * @param replyCommentRequest Reply content (required)
    * @return ReplyToCommentSuccessResponse
@@ -2007,7 +2007,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param postId Platform post ID (required)
    * @param replyCommentRequest Reply content (required)
    * @param headers Optional headers to include in the request
@@ -2021,7 +2021,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param postId Platform post ID (required)
    * @param replyCommentRequest Reply content (required)
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
@@ -2033,7 +2033,7 @@ public class InboxCommentsApi {
 
   /**
    * Reply to a comment
-   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook a reply can carry one image in attachment, with or without text.
+   * Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.  On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
    * @param postId Platform post ID (required)
    * @param replyCommentRequest Reply content (required)
    * @param headers Optional headers to include in the request
@@ -2168,7 +2168,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param apiRequest {@link APISendPrivateReplyRequest}
    * @return SuccessResponse
    * @throws ApiException if fails to make API call
@@ -2179,7 +2179,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param apiRequest {@link APISendPrivateReplyRequest}
    * @param headers Optional headers to include in the request
    * @return SuccessResponse
@@ -2197,7 +2197,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param apiRequest {@link APISendPrivateReplyRequest}
    * @return ApiResponse&lt;SuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -2208,7 +2208,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param apiRequest {@link APISendPrivateReplyRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;SuccessResponse&gt;
@@ -2223,7 +2223,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param postId Platform post ID (required)
    * @param commentId Platform comment ID (required)
    * @param privateReplyRequest Private reply content (required)
@@ -2236,7 +2236,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param postId Platform post ID (required)
    * @param commentId Platform comment ID (required)
    * @param privateReplyRequest Private reply content (required)
@@ -2251,7 +2251,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param postId Platform post ID (required)
    * @param commentId Platform comment ID (required)
    * @param privateReplyRequest Private reply content (required)
@@ -2264,7 +2264,7 @@ public class InboxCommentsApi {
 
   /**
    * Send a private reply to a commenter
-   * Sends a direct message to the author of a comment. Only supported on Instagram and Facebook. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.
+   * Sends a direct message to the author of a comment. Supported on Instagram, Facebook and X. Meta allows one private reply per comment, within 7 days of the comment; a second attempt or an expired window returns HTTP 400 with error code platform.instagram.private_reply_ineligible or platform.facebook.private_reply_ineligible. When the comment is already known to be ineligible, the error carries blocked_locally true and a reason of already_replied, platform_refused or window_expired. When blocked_locally is true, or the reply was text only, the 400 is final. When the platform refuses a reply that carried buttons or an attachment, the refusal can come from that content: send it once more as text only. Set buttons (1 to 3) to send the reply as a button template with text as its body; a tap on a postback button arrives as a dm.postback event. Set attachment instead of text to send one image, video, audio or file: a private reply is a single message, so it carries either text (with optional buttons) or one attachment, never both. You cannot message the commenter again until they respond; once they do, the conversation continues within the standard 24-hour messaging window. Check the can_private_reply capability flag.  On X the message is text only, with no buttons or attachment. X bills your developer app $0.005 for reading the comment, on top of the direct message. If the person does not accept messages from the account, the call returns HTTP 403 and the error code says why, for example platform.twitter.dm_recipient_not_accepting.
    * @param postId Platform post ID (required)
    * @param commentId Platform comment ID (required)
    * @param privateReplyRequest Private reply content (required)

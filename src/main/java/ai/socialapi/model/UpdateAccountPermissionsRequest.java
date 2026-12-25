@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -40,7 +40,8 @@ import ai.socialapi.ApiClient;
  */
 @JsonPropertyOrder({
   UpdateAccountPermissionsRequest.JSON_PROPERTY_PERMISSIONS,
-  UpdateAccountPermissionsRequest.JSON_PROPERTY_POST_SERIES_ENABLED
+  UpdateAccountPermissionsRequest.JSON_PROPERTY_POST_SERIES_ENABLED,
+  UpdateAccountPermissionsRequest.JSON_PROPERTY_REALTIME_EVENTS_ENABLED
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class UpdateAccountPermissionsRequest {
@@ -50,6 +51,10 @@ public class UpdateAccountPermissionsRequest {
   public static final String JSON_PROPERTY_POST_SERIES_ENABLED = "post_series_enabled";
   @javax.annotation.Nullable
   private Boolean postSeriesEnabled;
+
+  public static final String JSON_PROPERTY_REALTIME_EVENTS_ENABLED = "realtime_events_enabled";
+  @javax.annotation.Nullable
+  private Boolean realtimeEventsEnabled;
 
   public UpdateAccountPermissionsRequest() { 
   }
@@ -72,7 +77,7 @@ public class UpdateAccountPermissionsRequest {
   }
 
   /**
-   * Permissions replaces the account&#39;s permissions. Required unless post_series_enabled is sent. Send null to give the account every permission, including ones added later. An empty list is rejected. Removing a permission immediately deletes the comments, messages, analytics and posts not published through SocialAPI.ai that it covers; posts published through SocialAPI.ai are kept. Valid values: posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read, reviews.write, analytics.read.
+   * Permissions replaces the account&#39;s permissions. Required unless post_series_enabled or realtime_events_enabled is sent. Send null to give the account every permission, including ones added later. An empty list is rejected. Removing a permission immediately deletes the comments, messages, analytics and posts not published through SocialAPI.ai that it covers; posts published through SocialAPI.ai are kept. Valid values: posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read, reviews.write, analytics.read.
    * @return permissions
    */
   @javax.annotation.Nullable
@@ -122,6 +127,30 @@ public class UpdateAccountPermissionsRequest {
   }
 
 
+  public UpdateAccountPermissionsRequest realtimeEventsEnabled(@javax.annotation.Nullable Boolean realtimeEventsEnabled) {
+    this.realtimeEventsEnabled = realtimeEventsEnabled;
+    return this;
+  }
+
+  /**
+   * RealtimeEventsEnabled turns real-time events on or off for an X account. Off by default. X bills your own X app $0.005 per reply, mention, quote or repost and $0.010 per direct message received. Turning it on needs the Bearer Token of that app saved in your X credentials. X accounts only.
+   * @return realtimeEventsEnabled
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_REALTIME_EVENTS_ENABLED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getRealtimeEventsEnabled() {
+    return realtimeEventsEnabled;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_REALTIME_EVENTS_ENABLED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRealtimeEventsEnabled(@javax.annotation.Nullable Boolean realtimeEventsEnabled) {
+    this.realtimeEventsEnabled = realtimeEventsEnabled;
+  }
+
+
   /**
    * Return true if this UpdateAccountPermissionsRequest object is equal to o.
    */
@@ -135,7 +164,8 @@ public class UpdateAccountPermissionsRequest {
     }
     UpdateAccountPermissionsRequest updateAccountPermissionsRequest = (UpdateAccountPermissionsRequest) o;
     return equalsNullable(this.permissions, updateAccountPermissionsRequest.permissions) &&
-        Objects.equals(this.postSeriesEnabled, updateAccountPermissionsRequest.postSeriesEnabled);
+        Objects.equals(this.postSeriesEnabled, updateAccountPermissionsRequest.postSeriesEnabled) &&
+        Objects.equals(this.realtimeEventsEnabled, updateAccountPermissionsRequest.realtimeEventsEnabled);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -144,7 +174,7 @@ public class UpdateAccountPermissionsRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(permissions), postSeriesEnabled);
+    return Objects.hash(hashCodeNullable(permissions), postSeriesEnabled, realtimeEventsEnabled);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -160,6 +190,7 @@ public class UpdateAccountPermissionsRequest {
     sb.append("class UpdateAccountPermissionsRequest {\n");
     sb.append("    permissions: ").append(toIndentedString(permissions)).append("\n");
     sb.append("    postSeriesEnabled: ").append(toIndentedString(postSeriesEnabled)).append("\n");
+    sb.append("    realtimeEventsEnabled: ").append(toIndentedString(realtimeEventsEnabled)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -216,6 +247,11 @@ public class UpdateAccountPermissionsRequest {
     // add `post_series_enabled` to the URL query string
     if (getPostSeriesEnabled() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%spost_series_enabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPostSeriesEnabled()))));
+    }
+
+    // add `realtime_events_enabled` to the URL query string
+    if (getRealtimeEventsEnabled() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%srealtime_events_enabled%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRealtimeEventsEnabled()))));
     }
 
     return joiner.toString();

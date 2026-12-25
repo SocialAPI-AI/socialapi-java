@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -155,7 +155,7 @@ public class TargetRequest {
   }
 
   /**
-   * FirstComment overrides the post-level first comment for this target.
+   * FirstComment overrides the post-level first comment for this target. On X it is a reply to the post, and X bills it to your X app as a second post.
    * @return firstComment
    */
   @javax.annotation.Nullable

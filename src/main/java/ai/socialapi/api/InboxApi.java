@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -2581,7 +2581,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param apiRequest {@link APISendMessageRequest}
    * @return SendMessageResponse
    * @throws ApiException if fails to make API call
@@ -2592,7 +2592,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param apiRequest {@link APISendMessageRequest}
    * @param headers Optional headers to include in the request
    * @return SendMessageResponse
@@ -2608,7 +2608,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param apiRequest {@link APISendMessageRequest}
    * @return ApiResponse&lt;SendMessageResponse&gt;
    * @throws ApiException if fails to make API call
@@ -2619,7 +2619,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param apiRequest {@link APISendMessageRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;SendMessageResponse&gt;
@@ -2633,7 +2633,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param conversationId Conversation ID (required)
    * @param sendMessageRequest Message payload (required)
    * @return SendMessageResponse
@@ -2645,7 +2645,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param conversationId Conversation ID (required)
    * @param sendMessageRequest Message payload (required)
    * @param headers Optional headers to include in the request
@@ -2659,7 +2659,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param conversationId Conversation ID (required)
    * @param sendMessageRequest Message payload (required)
    * @return ApiResponse&lt;SendMessageResponse&gt;
@@ -2671,7 +2671,7 @@ public class InboxApi {
 
   /**
    * Send a message in a conversation
-   * Sends an outgoing DM via the connected platform account and records it in the conversation.
+   * Sends an outgoing DM via the connected platform account and records it in the conversation.  On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.  X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
    * @param conversationId Conversation ID (required)
    * @param sendMessageRequest Message payload (required)
    * @param headers Optional headers to include in the request

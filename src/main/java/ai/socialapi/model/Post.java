@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -176,7 +176,7 @@ public class Post {
   }
 
   /**
-   * [platform: instagram, facebook, tiktok, linkedin] Zero on other platforms
+   * [platform: instagram, facebook, tiktok, linkedin, twitter] Zero on other platforms
    * @return commentsCount
    */
   @javax.annotation.Nonnull
@@ -224,7 +224,7 @@ public class Post {
   }
 
   /**
-   * [platform: instagram, facebook, tiktok, linkedin] Zero on other platforms
+   * [platform: instagram, facebook, tiktok, linkedin, twitter] Zero on other platforms
    * @return likeCount
    */
   @javax.annotation.Nonnull
@@ -248,7 +248,7 @@ public class Post {
   }
 
   /**
-   * [platform: instagram, facebook, threads, tiktok, youtube] Empty on linkedin and google
+   * [platform: instagram, facebook, threads, tiktok, youtube, twitter] Empty on linkedin and google
    * @return mediaType
    */
   @javax.annotation.Nullable
@@ -272,7 +272,7 @@ public class Post {
   }
 
   /**
-   * [platform: instagram, tiktok, youtube] Cover image or media URL; empty on facebook, threads, linkedin, google
+   * [platform: instagram, tiktok, youtube, twitter] Cover image or media URL; empty on facebook, threads, linkedin, google
    * @return mediaUrl
    */
   @javax.annotation.Nullable
@@ -328,7 +328,7 @@ public class Post {
   }
 
   /**
-   * [platform: instagram, facebook, threads, tiktok, youtube, google, linkedin]
+   * [platform: instagram, facebook, threads, tiktok, youtube, google, linkedin, twitter]
    * @return permalink
    */
   @javax.annotation.Nonnull
@@ -432,7 +432,7 @@ public class Post {
   }
 
   /**
-   * [platform: facebook, linkedin] Zero on other platforms
+   * [platform: facebook, linkedin, twitter] Zero on other platforms. On X this counts the reposts
    * @return sharesCount
    */
   @javax.annotation.Nonnull

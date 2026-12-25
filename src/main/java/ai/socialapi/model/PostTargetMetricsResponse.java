@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -46,6 +46,7 @@ import ai.socialapi.ApiClient;
   PostTargetMetricsResponse.JSON_PROPERTY_FOLLOWS,
   PostTargetMetricsResponse.JSON_PROPERTY_INTERACTIONS,
   PostTargetMetricsResponse.JSON_PROPERTY_LIKES,
+  PostTargetMetricsResponse.JSON_PROPERTY_LINK_CLICKS,
   PostTargetMetricsResponse.JSON_PROPERTY_PROFILE_ACTIONS,
   PostTargetMetricsResponse.JSON_PROPERTY_PROFILE_VISITS,
   PostTargetMetricsResponse.JSON_PROPERTY_REACH,
@@ -55,6 +56,7 @@ import ai.socialapi.ApiClient;
   PostTargetMetricsResponse.JSON_PROPERTY_SKIP_RATE,
   PostTargetMetricsResponse.JSON_PROPERTY_TEXTS,
   PostTargetMetricsResponse.JSON_PROPERTY_TOTAL_WATCH_TIME_MS,
+  PostTargetMetricsResponse.JSON_PROPERTY_VIDEO_VIEWS,
   PostTargetMetricsResponse.JSON_PROPERTY_VIEWS,
   PostTargetMetricsResponse.JSON_PROPERTY_WEBSITE_CLICKS
 })
@@ -100,6 +102,10 @@ public class PostTargetMetricsResponse {
   @javax.annotation.Nonnull
   private Long likes;
 
+  public static final String JSON_PROPERTY_LINK_CLICKS = "link_clicks";
+  @javax.annotation.Nullable
+  private Long linkClicks;
+
   public static final String JSON_PROPERTY_PROFILE_ACTIONS = "profile_actions";
   @javax.annotation.Nullable
   private Long profileActions;
@@ -135,6 +141,10 @@ public class PostTargetMetricsResponse {
   public static final String JSON_PROPERTY_TOTAL_WATCH_TIME_MS = "total_watch_time_ms";
   @javax.annotation.Nullable
   private Long totalWatchTimeMs;
+
+  public static final String JSON_PROPERTY_VIDEO_VIEWS = "video_views";
+  @javax.annotation.Nullable
+  private Long videoViews;
 
   public static final String JSON_PROPERTY_VIEWS = "views";
   @javax.annotation.Nullable
@@ -395,6 +405,30 @@ public class PostTargetMetricsResponse {
   }
 
 
+  public PostTargetMetricsResponse linkClicks(@javax.annotation.Nullable Long linkClicks) {
+    this.linkClicks = linkClicks;
+    return this;
+  }
+
+  /**
+   * Clicks on links in the post.
+   * @return linkClicks
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_LINK_CLICKS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getLinkClicks() {
+    return linkClicks;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LINK_CLICKS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLinkClicks(@javax.annotation.Nullable Long linkClicks) {
+    this.linkClicks = linkClicks;
+  }
+
+
   public PostTargetMetricsResponse profileActions(@javax.annotation.Nullable Long profileActions) {
     this.profileActions = profileActions;
     return this;
@@ -611,6 +645,30 @@ public class PostTargetMetricsResponse {
   }
 
 
+  public PostTargetMetricsResponse videoViews(@javax.annotation.Nullable Long videoViews) {
+    this.videoViews = videoViews;
+    return this;
+  }
+
+  /**
+   * Views of the video in the post. X counts the views of every post that contains the video.
+   * @return videoViews
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_VIDEO_VIEWS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getVideoViews() {
+    return videoViews;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_VIDEO_VIEWS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setVideoViews(@javax.annotation.Nullable Long videoViews) {
+    this.videoViews = videoViews;
+  }
+
+
   public PostTargetMetricsResponse views(@javax.annotation.Nullable Long views) {
     this.views = views;
     return this;
@@ -681,6 +739,7 @@ public class PostTargetMetricsResponse {
         Objects.equals(this.follows, postTargetMetricsResponse.follows) &&
         Objects.equals(this.interactions, postTargetMetricsResponse.interactions) &&
         Objects.equals(this.likes, postTargetMetricsResponse.likes) &&
+        Objects.equals(this.linkClicks, postTargetMetricsResponse.linkClicks) &&
         Objects.equals(this.profileActions, postTargetMetricsResponse.profileActions) &&
         Objects.equals(this.profileVisits, postTargetMetricsResponse.profileVisits) &&
         Objects.equals(this.reach, postTargetMetricsResponse.reach) &&
@@ -690,13 +749,14 @@ public class PostTargetMetricsResponse {
         Objects.equals(this.skipRate, postTargetMetricsResponse.skipRate) &&
         Objects.equals(this.texts, postTargetMetricsResponse.texts) &&
         Objects.equals(this.totalWatchTimeMs, postTargetMetricsResponse.totalWatchTimeMs) &&
+        Objects.equals(this.videoViews, postTargetMetricsResponse.videoViews) &&
         Objects.equals(this.views, postTargetMetricsResponse.views) &&
         Objects.equals(this.websiteClicks, postTargetMetricsResponse.websiteClicks);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(avgWatchTimeMs, calls, comments, crosspostedViews, directions, emails, extra, follows, interactions, likes, profileActions, profileVisits, reach, reposts, saves, shares, skipRate, texts, totalWatchTimeMs, views, websiteClicks);
+    return Objects.hash(avgWatchTimeMs, calls, comments, crosspostedViews, directions, emails, extra, follows, interactions, likes, linkClicks, profileActions, profileVisits, reach, reposts, saves, shares, skipRate, texts, totalWatchTimeMs, videoViews, views, websiteClicks);
   }
 
   @Override
@@ -713,6 +773,7 @@ public class PostTargetMetricsResponse {
     sb.append("    follows: ").append(toIndentedString(follows)).append("\n");
     sb.append("    interactions: ").append(toIndentedString(interactions)).append("\n");
     sb.append("    likes: ").append(toIndentedString(likes)).append("\n");
+    sb.append("    linkClicks: ").append(toIndentedString(linkClicks)).append("\n");
     sb.append("    profileActions: ").append(toIndentedString(profileActions)).append("\n");
     sb.append("    profileVisits: ").append(toIndentedString(profileVisits)).append("\n");
     sb.append("    reach: ").append(toIndentedString(reach)).append("\n");
@@ -722,6 +783,7 @@ public class PostTargetMetricsResponse {
     sb.append("    skipRate: ").append(toIndentedString(skipRate)).append("\n");
     sb.append("    texts: ").append(toIndentedString(texts)).append("\n");
     sb.append("    totalWatchTimeMs: ").append(toIndentedString(totalWatchTimeMs)).append("\n");
+    sb.append("    videoViews: ").append(toIndentedString(videoViews)).append("\n");
     sb.append("    views: ").append(toIndentedString(views)).append("\n");
     sb.append("    websiteClicks: ").append(toIndentedString(websiteClicks)).append("\n");
     sb.append("}");
@@ -822,6 +884,11 @@ public class PostTargetMetricsResponse {
       joiner.add(String.format(java.util.Locale.ROOT, "%slikes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLikes()))));
     }
 
+    // add `link_clicks` to the URL query string
+    if (getLinkClicks() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%slink_clicks%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLinkClicks()))));
+    }
+
     // add `profile_actions` to the URL query string
     if (getProfileActions() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sprofile_actions%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getProfileActions()))));
@@ -865,6 +932,11 @@ public class PostTargetMetricsResponse {
     // add `total_watch_time_ms` to the URL query string
     if (getTotalWatchTimeMs() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%stotal_watch_time_ms%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTotalWatchTimeMs()))));
+    }
+
+    // add `video_views` to the URL query string
+    if (getVideoViews() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%svideo_views%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVideoViews()))));
     }
 
     // add `views` to the URL query string

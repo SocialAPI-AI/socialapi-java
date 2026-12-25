@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -40,6 +40,7 @@ import ai.socialapi.ApiClient;
   InboxConversation.JSON_PROPERTY_ACCOUNT_ID,
   InboxConversation.JSON_PROPERTY_CAPABILITIES,
   InboxConversation.JSON_PROPERTY_CREATED_AT,
+  InboxConversation.JSON_PROPERTY_ENCRYPTED,
   InboxConversation.JSON_PROPERTY_ID,
   InboxConversation.JSON_PROPERTY_LAST_MESSAGE,
   InboxConversation.JSON_PROPERTY_LAST_MESSAGE_AT,
@@ -68,6 +69,10 @@ public class InboxConversation {
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   @javax.annotation.Nonnull
   private OffsetDateTime createdAt;
+
+  public static final String JSON_PROPERTY_ENCRYPTED = "encrypted";
+  @javax.annotation.Nonnull
+  private Boolean encrypted;
 
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
@@ -197,6 +202,30 @@ public class InboxConversation {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setCreatedAt(@javax.annotation.Nonnull OffsetDateTime createdAt) {
     this.createdAt = createdAt;
+  }
+
+
+  public InboxConversation encrypted(@javax.annotation.Nonnull Boolean encrypted) {
+    this.encrypted = encrypted;
+    return this;
+  }
+
+  /**
+   * Encrypted is true for an X conversation that X encrypts: read and answer it in X. It is false for every other conversation.
+   * @return encrypted
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_ENCRYPTED, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public Boolean getEncrypted() {
+    return encrypted;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ENCRYPTED, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setEncrypted(@javax.annotation.Nonnull Boolean encrypted) {
+    this.encrypted = encrypted;
   }
 
 
@@ -551,6 +580,7 @@ public class InboxConversation {
     return Objects.equals(this.accountId, inboxConversation.accountId) &&
         Objects.equals(this.capabilities, inboxConversation.capabilities) &&
         Objects.equals(this.createdAt, inboxConversation.createdAt) &&
+        Objects.equals(this.encrypted, inboxConversation.encrypted) &&
         Objects.equals(this.id, inboxConversation.id) &&
         Objects.equals(this.lastMessage, inboxConversation.lastMessage) &&
         Objects.equals(this.lastMessageAt, inboxConversation.lastMessageAt) &&
@@ -569,7 +599,7 @@ public class InboxConversation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, capabilities, createdAt, id, lastMessage, lastMessageAt, lastMessageAttachment, pageId, participantId, participantName, participantPicture, platform, platformId, status, unreadCount, updatedAt, userId);
+    return Objects.hash(accountId, capabilities, createdAt, encrypted, id, lastMessage, lastMessageAt, lastMessageAttachment, pageId, participantId, participantName, participantPicture, platform, platformId, status, unreadCount, updatedAt, userId);
   }
 
   @Override
@@ -579,6 +609,7 @@ public class InboxConversation {
     sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    encrypted: ").append(toIndentedString(encrypted)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    lastMessage: ").append(toIndentedString(lastMessage)).append("\n");
     sb.append("    lastMessageAt: ").append(toIndentedString(lastMessageAt)).append("\n");
@@ -650,6 +681,11 @@ public class InboxConversation {
     // add `created_at` to the URL query string
     if (getCreatedAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%screated_at%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCreatedAt()))));
+    }
+
+    // add `encrypted` to the URL query string
+    if (getEncrypted() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sencrypted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEncrypted()))));
     }
 
     // add `id` to the URL query string

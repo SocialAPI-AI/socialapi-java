@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -40,6 +40,7 @@ import ai.socialapi.ApiClient;
  */
 @JsonPropertyOrder({
   ConnectRequest.JSON_PROPERTY_BRAND_ID,
+  ConnectRequest.JSON_PROPERTY_EXTRA_PERMISSIONS,
   ConnectRequest.JSON_PROPERTY_MANAGER_EMAIL,
   ConnectRequest.JSON_PROPERTY_METADATA,
   ConnectRequest.JSON_PROPERTY_ONBOARDING,
@@ -54,6 +55,10 @@ public class ConnectRequest {
   public static final String JSON_PROPERTY_BRAND_ID = "brand_id";
   @javax.annotation.Nullable
   private String brandId;
+
+  public static final String JSON_PROPERTY_EXTRA_PERMISSIONS = "extra_permissions";
+  @javax.annotation.Nullable
+  private List<String> extraPermissions;
 
   public static final String JSON_PROPERTY_MANAGER_EMAIL = "manager_email";
   @javax.annotation.Nullable
@@ -111,6 +116,38 @@ public class ConnectRequest {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setBrandId(@javax.annotation.Nullable String brandId) {
     this.brandId = brandId;
+  }
+
+
+  public ConnectRequest extraPermissions(@javax.annotation.Nullable List<String> extraPermissions) {
+    this.extraPermissions = extraPermissions;
+    return this;
+  }
+
+  public ConnectRequest addExtraPermissionsItem(String extraPermissionsItem) {
+    if (this.extraPermissions == null) {
+      this.extraPermissions = new ArrayList<>();
+    }
+    this.extraPermissions.add(extraPermissionsItem);
+    return this;
+  }
+
+  /**
+   * ExtraPermissions are X permissions to request on top of permissions. Platform twitter only. They are requested only when you name them here, and a reconnect keeps the ones the account already holds. Valid values: bookmarks, lists, mutes, followers, likes, spaces.
+   * @return extraPermissions
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getExtraPermissions() {
+    return extraPermissions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EXTRA_PERMISSIONS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setExtraPermissions(@javax.annotation.Nullable List<String> extraPermissions) {
+    this.extraPermissions = extraPermissions;
   }
 
 
@@ -335,6 +372,7 @@ public class ConnectRequest {
     }
     ConnectRequest connectRequest = (ConnectRequest) o;
     return Objects.equals(this.brandId, connectRequest.brandId) &&
+        Objects.equals(this.extraPermissions, connectRequest.extraPermissions) &&
         Objects.equals(this.managerEmail, connectRequest.managerEmail) &&
         Objects.equals(this.metadata, connectRequest.metadata) &&
         Objects.equals(this.onboarding, connectRequest.onboarding) &&
@@ -347,7 +385,7 @@ public class ConnectRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(brandId, managerEmail, metadata, onboarding, permissions, platform, redirectUri, selectAccount, state);
+    return Objects.hash(brandId, extraPermissions, managerEmail, metadata, onboarding, permissions, platform, redirectUri, selectAccount, state);
   }
 
   @Override
@@ -355,6 +393,7 @@ public class ConnectRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ConnectRequest {\n");
     sb.append("    brandId: ").append(toIndentedString(brandId)).append("\n");
+    sb.append("    extraPermissions: ").append(toIndentedString(extraPermissions)).append("\n");
     sb.append("    managerEmail: ").append(toIndentedString(managerEmail)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    onboarding: ").append(toIndentedString(onboarding)).append("\n");
@@ -410,6 +449,15 @@ public class ConnectRequest {
     // add `brand_id` to the URL query string
     if (getBrandId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sbrand_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBrandId()))));
+    }
+
+    // add `extra_permissions` to the URL query string
+    if (getExtraPermissions() != null) {
+      for (int i = 0; i < getExtraPermissions().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sextra_permissions%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getExtraPermissions().get(i)))));
+      }
     }
 
     // add `manager_email` to the URL query string

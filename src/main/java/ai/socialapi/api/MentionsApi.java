@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -193,10 +193,12 @@ public class MentionsApi {
     @javax.annotation.Nullable
     String since = apiRequest.since();
     @javax.annotation.Nullable
+    String sinceId = apiRequest.sinceId();
+    @javax.annotation.Nullable
     Long limit = apiRequest.limit();
     @javax.annotation.Nullable
     String cursor = apiRequest.cursor();
-    return listMentions(accountId, since, limit, cursor, headers);
+    return listMentions(accountId, since, sinceId, limit, cursor, headers);
   }
 
   /**
@@ -221,9 +223,10 @@ public class MentionsApi {
   public ApiResponse<MentionsListResponse> listMentionsWithHttpInfo(APIListMentionsRequest apiRequest, Map<String, String> headers) throws ApiException {
     String accountId = apiRequest.accountId();
     String since = apiRequest.since();
+    String sinceId = apiRequest.sinceId();
     Long limit = apiRequest.limit();
     String cursor = apiRequest.cursor();
-    return listMentionsWithHttpInfo(accountId, since, limit, cursor, headers);
+    return listMentionsWithHttpInfo(accountId, since, sinceId, limit, cursor, headers);
   }
 
   /**
@@ -231,13 +234,14 @@ public class MentionsApi {
    * Fetches posts where your brand account was mentioned or tagged. Results are sorted newest-first. Returns 501 for platforms that do not support mention tracking. On Instagram this returns only media your account was tagged in: @mentions written inside a post caption or inside a comment are never included, because Meta exposes no endpoint to poll them, and they are not currently delivered as mention.received webhooks either. On Threads, an account connected before 2026-10-17 gets an authorization error until it is reconnected.
    * @param accountId Connected account ID (required)
    * @param since Return only items created after this timestamp (RFC3339) (optional)
+   * @param sinceId X only. Returns only mentions newer than this one. Takes a mention id (sapi_mnt_) or an X post id, and overrides since (optional)
    * @param limit Maximum number of results to return (1-100, default 20) (optional)
    * @param cursor Pagination cursor returned by the previous response (optional)
    * @return MentionsListResponse
    * @throws ApiException if fails to make API call
    */
-  public MentionsListResponse listMentions(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor) throws ApiException {
-    return listMentions(accountId, since, limit, cursor, null);
+  public MentionsListResponse listMentions(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable String sinceId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return listMentions(accountId, since, sinceId, limit, cursor, null);
   }
 
   /**
@@ -245,14 +249,15 @@ public class MentionsApi {
    * Fetches posts where your brand account was mentioned or tagged. Results are sorted newest-first. Returns 501 for platforms that do not support mention tracking. On Instagram this returns only media your account was tagged in: @mentions written inside a post caption or inside a comment are never included, because Meta exposes no endpoint to poll them, and they are not currently delivered as mention.received webhooks either. On Threads, an account connected before 2026-10-17 gets an authorization error until it is reconnected.
    * @param accountId Connected account ID (required)
    * @param since Return only items created after this timestamp (RFC3339) (optional)
+   * @param sinceId X only. Returns only mentions newer than this one. Takes a mention id (sapi_mnt_) or an X post id, and overrides since (optional)
    * @param limit Maximum number of results to return (1-100, default 20) (optional)
    * @param cursor Pagination cursor returned by the previous response (optional)
    * @param headers Optional headers to include in the request
    * @return MentionsListResponse
    * @throws ApiException if fails to make API call
    */
-  public MentionsListResponse listMentions(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
-    ApiResponse<MentionsListResponse> localVarResponse = listMentionsWithHttpInfo(accountId, since, limit, cursor, headers);
+  public MentionsListResponse listMentions(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable String sinceId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    ApiResponse<MentionsListResponse> localVarResponse = listMentionsWithHttpInfo(accountId, since, sinceId, limit, cursor, headers);
     return localVarResponse.getData();
   }
 
@@ -261,13 +266,14 @@ public class MentionsApi {
    * Fetches posts where your brand account was mentioned or tagged. Results are sorted newest-first. Returns 501 for platforms that do not support mention tracking. On Instagram this returns only media your account was tagged in: @mentions written inside a post caption or inside a comment are never included, because Meta exposes no endpoint to poll them, and they are not currently delivered as mention.received webhooks either. On Threads, an account connected before 2026-10-17 gets an authorization error until it is reconnected.
    * @param accountId Connected account ID (required)
    * @param since Return only items created after this timestamp (RFC3339) (optional)
+   * @param sinceId X only. Returns only mentions newer than this one. Takes a mention id (sapi_mnt_) or an X post id, and overrides since (optional)
    * @param limit Maximum number of results to return (1-100, default 20) (optional)
    * @param cursor Pagination cursor returned by the previous response (optional)
    * @return ApiResponse&lt;MentionsListResponse&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<MentionsListResponse> listMentionsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor) throws ApiException {
-    return listMentionsWithHttpInfo(accountId, since, limit, cursor, null);
+  public ApiResponse<MentionsListResponse> listMentionsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable String sinceId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor) throws ApiException {
+    return listMentionsWithHttpInfo(accountId, since, sinceId, limit, cursor, null);
   }
 
   /**
@@ -275,14 +281,15 @@ public class MentionsApi {
    * Fetches posts where your brand account was mentioned or tagged. Results are sorted newest-first. Returns 501 for platforms that do not support mention tracking. On Instagram this returns only media your account was tagged in: @mentions written inside a post caption or inside a comment are never included, because Meta exposes no endpoint to poll them, and they are not currently delivered as mention.received webhooks either. On Threads, an account connected before 2026-10-17 gets an authorization error until it is reconnected.
    * @param accountId Connected account ID (required)
    * @param since Return only items created after this timestamp (RFC3339) (optional)
+   * @param sinceId X only. Returns only mentions newer than this one. Takes a mention id (sapi_mnt_) or an X post id, and overrides since (optional)
    * @param limit Maximum number of results to return (1-100, default 20) (optional)
    * @param cursor Pagination cursor returned by the previous response (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;MentionsListResponse&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<MentionsListResponse> listMentionsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = listMentionsRequestBuilder(accountId, since, limit, cursor, headers);
+  public ApiResponse<MentionsListResponse> listMentionsWithHttpInfo(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable String sinceId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listMentionsRequestBuilder(accountId, since, sinceId, limit, cursor, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -329,7 +336,7 @@ public class MentionsApi {
     }
   }
 
-  private HttpRequest.Builder listMentionsRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder listMentionsRequestBuilder(@javax.annotation.Nonnull String accountId, @javax.annotation.Nullable String since, @javax.annotation.Nullable String sinceId, @javax.annotation.Nullable Long limit, @javax.annotation.Nullable String cursor, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'accountId' is set
     if (accountId == null) {
       throw new ApiException(400, "Missing the required parameter 'accountId' when calling listMentions");
@@ -345,6 +352,8 @@ public class MentionsApi {
     String localVarQueryParameterBaseName;
     localVarQueryParameterBaseName = "since";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("since", since));
+    localVarQueryParameterBaseName = "since_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("since_id", sinceId));
     localVarQueryParameterBaseName = "limit";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("limit", limit));
     localVarQueryParameterBaseName = "cursor";
@@ -382,6 +391,8 @@ public class MentionsApi {
     @javax.annotation.Nullable
     private String since; // Return only items created after this timestamp (RFC3339) (optional)
     @javax.annotation.Nullable
+    private String sinceId; // X only. Returns only mentions newer than this one. Takes a mention id (sapi_mnt_) or an X post id, and overrides since (optional)
+    @javax.annotation.Nullable
     private Long limit; // Maximum number of results to return (1-100, default 20) (optional)
     @javax.annotation.Nullable
     private String cursor; // Pagination cursor returned by the previous response (optional)
@@ -389,6 +400,7 @@ public class MentionsApi {
     private APIListMentionsRequest(Builder builder) {
       this.accountId = builder.accountId;
       this.since = builder.since;
+      this.sinceId = builder.sinceId;
       this.limit = builder.limit;
       this.cursor = builder.cursor;
     }
@@ -399,6 +411,10 @@ public class MentionsApi {
     @javax.annotation.Nullable
     public String since() {
       return since;
+    }
+    @javax.annotation.Nullable
+    public String sinceId() {
+      return sinceId;
     }
     @javax.annotation.Nullable
     public Long limit() {
@@ -415,6 +431,7 @@ public class MentionsApi {
     public static class Builder {
       private String accountId;
       private String since;
+      private String sinceId;
       private Long limit;
       private String cursor;
 
@@ -424,6 +441,10 @@ public class MentionsApi {
       }
       public Builder since(@javax.annotation.Nullable String since) {
         this.since = since;
+        return this;
+      }
+      public Builder sinceId(@javax.annotation.Nullable String sinceId) {
+        this.sinceId = sinceId;
         return this;
       }
       public Builder limit(@javax.annotation.Nullable Long limit) {
@@ -442,7 +463,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param apiRequest {@link APIReplyToMentionRequest}
    * @return ReplyToCommentSuccessResponse
    * @throws ApiException if fails to make API call
@@ -453,7 +474,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param apiRequest {@link APIReplyToMentionRequest}
    * @param headers Optional headers to include in the request
    * @return ReplyToCommentSuccessResponse
@@ -469,7 +490,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param apiRequest {@link APIReplyToMentionRequest}
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
    * @throws ApiException if fails to make API call
@@ -480,7 +501,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param apiRequest {@link APIReplyToMentionRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
@@ -494,7 +515,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param accountId Connected account ID (required)
    * @param replyToMentionRequest Reply content (required)
    * @return ReplyToCommentSuccessResponse
@@ -506,7 +527,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param accountId Connected account ID (required)
    * @param replyToMentionRequest Reply content (required)
    * @param headers Optional headers to include in the request
@@ -520,7 +541,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param accountId Connected account ID (required)
    * @param replyToMentionRequest Reply content (required)
    * @return ApiResponse&lt;ReplyToCommentSuccessResponse&gt;
@@ -532,7 +553,7 @@ public class MentionsApi {
 
   /**
    * Reply to a mention
-   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads and Bluesky. Consumes 1 interaction credit.
+   * Replies, as a public comment, to a mention of the connected account, including on a third-party post where the normal comment-reply endpoint is not permitted. Provide media_id (the media/post the mention is on); set comment_id only when the mention was in a comment (omit it to reply to a mention in the post caption). Supported on Instagram, Facebook, Threads, Bluesky and X. Consumes 1 interaction credit.
    * @param accountId Connected account ID (required)
    * @param replyToMentionRequest Reply content (required)
    * @param headers Optional headers to include in the request

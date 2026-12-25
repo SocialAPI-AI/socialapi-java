@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -210,7 +210,7 @@ public class Interaction {
   }
 
   /**
-   * [optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp and Telegram DMs that belong to a conversation
+   * [optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp, Telegram and X DMs that belong to a conversation
    * @return conversationId
    */
   @javax.annotation.Nullable
@@ -362,7 +362,7 @@ public class Interaction {
   }
 
   /**
-   * [optional] Platform-native message id, byte-identical to the platform_id of the matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook and WhatsApp dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral, which has no platform message id.
+   * [optional] Platform-native message id, byte-identical to the platform_id of the matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook, WhatsApp and X dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral, which has no platform message id.
    * @return platformId
    */
   @javax.annotation.Nullable
@@ -458,7 +458,7 @@ public class Interaction {
   }
 
   /**
-   * [platform: instagram, facebook, whatsapp] Non-nil for echo/sent DM events; nil for all other interaction types
+   * [platform: instagram, facebook, whatsapp, twitter] The person or account a sent DM went to. Set on dm.sent events, absent on the other interactions
    * @return recipient
    */
   @javax.annotation.Nullable

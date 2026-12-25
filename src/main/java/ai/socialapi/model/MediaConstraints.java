@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -37,6 +37,7 @@ import ai.socialapi.ApiClient;
 @JsonPropertyOrder({
   MediaConstraints.JSON_PROPERTY_MAX_DOCUMENT_PAGES,
   MediaConstraints.JSON_PROPERTY_MAX_DOCUMENT_SIZE_BYTES,
+  MediaConstraints.JSON_PROPERTY_MAX_GIF_SIZE_BYTES,
   MediaConstraints.JSON_PROPERTY_MAX_IMAGE_SIZE_BYTES,
   MediaConstraints.JSON_PROPERTY_MAX_VIDEO_DURATION_SEC,
   MediaConstraints.JSON_PROPERTY_MAX_VIDEO_FPS,
@@ -55,6 +56,10 @@ public class MediaConstraints {
   public static final String JSON_PROPERTY_MAX_DOCUMENT_SIZE_BYTES = "max_document_size_bytes";
   @javax.annotation.Nullable
   private Long maxDocumentSizeBytes;
+
+  public static final String JSON_PROPERTY_MAX_GIF_SIZE_BYTES = "max_gif_size_bytes";
+  @javax.annotation.Nullable
+  private Long maxGifSizeBytes;
 
   public static final String JSON_PROPERTY_MAX_IMAGE_SIZE_BYTES = "max_image_size_bytes";
   @javax.annotation.Nullable
@@ -136,6 +141,30 @@ public class MediaConstraints {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setMaxDocumentSizeBytes(@javax.annotation.Nullable Long maxDocumentSizeBytes) {
     this.maxDocumentSizeBytes = maxDocumentSizeBytes;
+  }
+
+
+  public MediaConstraints maxGifSizeBytes(@javax.annotation.Nullable Long maxGifSizeBytes) {
+    this.maxGifSizeBytes = maxGifSizeBytes;
+    return this;
+  }
+
+  /**
+   * Largest animated GIF the platform accepts, in bytes. Present when it differs from max_image_size_bytes.
+   * @return maxGifSizeBytes
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_MAX_GIF_SIZE_BYTES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getMaxGifSizeBytes() {
+    return maxGifSizeBytes;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_MAX_GIF_SIZE_BYTES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMaxGifSizeBytes(@javax.annotation.Nullable Long maxGifSizeBytes) {
+    this.maxGifSizeBytes = maxGifSizeBytes;
   }
 
 
@@ -369,6 +398,7 @@ public class MediaConstraints {
     MediaConstraints mediaConstraints = (MediaConstraints) o;
     return Objects.equals(this.maxDocumentPages, mediaConstraints.maxDocumentPages) &&
         Objects.equals(this.maxDocumentSizeBytes, mediaConstraints.maxDocumentSizeBytes) &&
+        Objects.equals(this.maxGifSizeBytes, mediaConstraints.maxGifSizeBytes) &&
         Objects.equals(this.maxImageSizeBytes, mediaConstraints.maxImageSizeBytes) &&
         Objects.equals(this.maxVideoDurationSec, mediaConstraints.maxVideoDurationSec) &&
         Objects.equals(this.maxVideoFps, mediaConstraints.maxVideoFps) &&
@@ -381,7 +411,7 @@ public class MediaConstraints {
 
   @Override
   public int hashCode() {
-    return Objects.hash(maxDocumentPages, maxDocumentSizeBytes, maxImageSizeBytes, maxVideoDurationSec, maxVideoFps, maxVideoSizeBytes, minVideoDurationSec, supportedDocumentTypes, supportedImageTypes, supportedVideoTypes);
+    return Objects.hash(maxDocumentPages, maxDocumentSizeBytes, maxGifSizeBytes, maxImageSizeBytes, maxVideoDurationSec, maxVideoFps, maxVideoSizeBytes, minVideoDurationSec, supportedDocumentTypes, supportedImageTypes, supportedVideoTypes);
   }
 
   @Override
@@ -390,6 +420,7 @@ public class MediaConstraints {
     sb.append("class MediaConstraints {\n");
     sb.append("    maxDocumentPages: ").append(toIndentedString(maxDocumentPages)).append("\n");
     sb.append("    maxDocumentSizeBytes: ").append(toIndentedString(maxDocumentSizeBytes)).append("\n");
+    sb.append("    maxGifSizeBytes: ").append(toIndentedString(maxGifSizeBytes)).append("\n");
     sb.append("    maxImageSizeBytes: ").append(toIndentedString(maxImageSizeBytes)).append("\n");
     sb.append("    maxVideoDurationSec: ").append(toIndentedString(maxVideoDurationSec)).append("\n");
     sb.append("    maxVideoFps: ").append(toIndentedString(maxVideoFps)).append("\n");
@@ -450,6 +481,11 @@ public class MediaConstraints {
     // add `max_document_size_bytes` to the URL query string
     if (getMaxDocumentSizeBytes() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%smax_document_size_bytes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaxDocumentSizeBytes()))));
+    }
+
+    // add `max_gif_size_bytes` to the URL query string
+    if (getMaxGifSizeBytes() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%smax_gif_size_bytes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMaxGifSizeBytes()))));
     }
 
     // add `max_image_size_bytes` to the URL query string

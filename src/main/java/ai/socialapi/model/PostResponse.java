@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -22,6 +22,7 @@ import java.util.HashMap;
 import ai.socialapi.model.MediaInput;
 import ai.socialapi.model.PostStatus;
 import ai.socialapi.model.PostTargetResponse;
+import ai.socialapi.model.SegmentResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -48,6 +49,7 @@ import ai.socialapi.ApiClient;
   PostResponse.JSON_PROPERTY_QUEUE_ID,
   PostResponse.JSON_PROPERTY_RETRY_COUNT,
   PostResponse.JSON_PROPERTY_SCHEDULED_AT,
+  PostResponse.JSON_PROPERTY_SEGMENTS,
   PostResponse.JSON_PROPERTY_STATUS,
   PostResponse.JSON_PROPERTY_TARGETS,
   PostResponse.JSON_PROPERTY_TEXT,
@@ -92,6 +94,10 @@ public class PostResponse {
   public static final String JSON_PROPERTY_SCHEDULED_AT = "scheduled_at";
   @javax.annotation.Nullable
   private OffsetDateTime scheduledAt;
+
+  public static final String JSON_PROPERTY_SEGMENTS = "segments";
+  @javax.annotation.Nullable
+  private List<SegmentResponse> segments;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
@@ -352,6 +358,38 @@ public class PostResponse {
   }
 
 
+  public PostResponse segments(@javax.annotation.Nullable List<SegmentResponse> segments) {
+    this.segments = segments;
+    return this;
+  }
+
+  public PostResponse addSegmentsItem(SegmentResponse segmentsItem) {
+    if (this.segments == null) {
+      this.segments = new ArrayList<>();
+    }
+    this.segments.add(segmentsItem);
+    return this;
+  }
+
+  /**
+   * The posts that follow this one in its thread, in order. Absent when the post has no thread. Send the list back in segments to keep the thread as it is.
+   * @return segments
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SEGMENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SegmentResponse> getSegments() {
+    return segments;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SEGMENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSegments(@javax.annotation.Nullable List<SegmentResponse> segments) {
+    this.segments = segments;
+  }
+
+
   public PostResponse status(@javax.annotation.Nonnull PostStatus status) {
     this.status = status;
     return this;
@@ -525,6 +563,7 @@ public class PostResponse {
         Objects.equals(this.queueId, postResponse.queueId) &&
         Objects.equals(this.retryCount, postResponse.retryCount) &&
         Objects.equals(this.scheduledAt, postResponse.scheduledAt) &&
+        Objects.equals(this.segments, postResponse.segments) &&
         Objects.equals(this.status, postResponse.status) &&
         Objects.equals(this.targets, postResponse.targets) &&
         Objects.equals(this.text, postResponse.text) &&
@@ -535,7 +574,7 @@ public class PostResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, hidden, id, media, mediaIds, publishedAt, queueId, retryCount, scheduledAt, status, targets, text, title, updatedAt, visibility);
+    return Objects.hash(createdAt, hidden, id, media, mediaIds, publishedAt, queueId, retryCount, scheduledAt, segments, status, targets, text, title, updatedAt, visibility);
   }
 
   @Override
@@ -551,6 +590,7 @@ public class PostResponse {
     sb.append("    queueId: ").append(toIndentedString(queueId)).append("\n");
     sb.append("    retryCount: ").append(toIndentedString(retryCount)).append("\n");
     sb.append("    scheduledAt: ").append(toIndentedString(scheduledAt)).append("\n");
+    sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    targets: ").append(toIndentedString(targets)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
@@ -653,6 +693,16 @@ public class PostResponse {
     // add `scheduled_at` to the URL query string
     if (getScheduledAt() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sscheduled_at%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getScheduledAt()))));
+    }
+
+    // add `segments` to the URL query string
+    if (getSegments() != null) {
+      for (int i = 0; i < getSegments().size(); i++) {
+        if (getSegments().get(i) != null) {
+          joiner.add(getSegments().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%ssegments%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `status` to the URL query string

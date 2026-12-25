@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -72,7 +72,7 @@ public class DMAttachmentInput {
   }
 
   /**
-   * Caption is text shown with this attachment instead of as a separate message. Supported on WhatsApp (not on audio) and Telegram; ignored on platforms whose Send API has no caption, where an attachment is always a bare bubble.
+   * Caption is text shown with this attachment instead of as a separate message. Supported on WhatsApp (not on audio), Telegram and X; ignored on platforms whose Send API has no caption, where an attachment is always a bare bubble.
    * @return caption
    */
   @javax.annotation.Nullable

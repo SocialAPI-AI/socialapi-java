@@ -1,6 +1,6 @@
 /*
  * SocialAPI.ai
- * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, and YouTube through a single REST API. X/Twitter and Trustpilot coming soon.
+ * Unified social media inbox API. Read and respond to comments, DMs, reviews, and mentions across Instagram, Facebook, Threads, Google Business Profile, TikTok, LinkedIn, X (Twitter), and YouTube through a single REST API. Trustpilot coming soon.
  *
  * The version of the OpenAPI document: 1.0
  * Contact: support@social-api.ai
@@ -130,7 +130,7 @@ public class CreatePostRequest {
   }
 
   /**
-   * FirstComment is auto-posted as the first comment after publishing (Instagram, Facebook, YouTube). Ignored by every other platform, and by Facebook Page Stories.
+   * FirstComment is auto-posted as the first comment after publishing (Instagram, Facebook, YouTube, X). Ignored by every other platform, and by Facebook Page Stories. On X it is a reply to the post, at most 280 characters, and X bills it to your X app as a second post.
    * @return firstComment
    */
   @javax.annotation.Nullable
